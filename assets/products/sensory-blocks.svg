@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#C8D8C0"/>
+  <!-- Block 1 - large cube isometric left bottom -->
+  <path d="M90 230 L150 200 L150 270 L90 300 Z" fill="#D4A853"/>
+  <path d="M150 200 L210 230 L210 300 L150 270 Z" fill="#E8C87A"/>
+  <path d="M90 230 L150 200 L210 230 L150 260 Z" fill="#F0D890"/>
+  <!-- Block 2 - medium cube top center -->
+  <path d="M160 150 L210 125 L210 185 L160 210 Z" fill="#F2D9D0"/>
+  <path d="M210 125 L260 150 L260 210 L210 185 Z" fill="#E8BFB3"/>
+  <path d="M160 150 L210 125 L260 150 L210 175 Z" fill="#FAF7F2"/>
+  <!-- Block 3 - small cube right -->
+  <path d="M230 230 L270 210 L270 255 L230 275 Z" fill="#C8D8E8"/>
+  <path d="M270 210 L310 230 L310 275 L270 255 Z" fill="#A8C0D8"/>
+  <path d="M230 230 L270 210 L310 230 L270 250 Z" fill="#D8ECF8"/>
+  <!-- Dots on blocks -->
+  <circle cx="120" cy="250" r="6" fill="#FAF7F2" opacity="0.6"/>
+  <circle cx="190" cy="155" r="5" fill="#D4A853" opacity="0.5"/>
+  <circle cx="270" cy="233" r="4" fill="#FAF7F2" opacity="0.6"/>
+  <text x="200" y="370" text-anchor="middle" font-family="'Sora', sans-serif" font-size="13" font-weight="600" letter-spacing="1" fill="#8B7D6B">Sensory Blocks</text>
+</svg>

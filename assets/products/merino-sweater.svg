@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#E8DDD0"/>
+  <!-- Sweater body -->
+  <path d="M125 165 L100 125 L150 105 L175 130 L200 125 L225 130 L250 105 L300 125 L275 165 L270 305 L130 305 Z" fill="#FAF7F2" stroke="#C4B8A8" stroke-width="2"/>
+  <!-- Left sleeve -->
+  <path d="M125 165 L100 125 L80 140 Q75 180 85 200 L120 190" fill="#F3EDE3" stroke="#C4B8A8" stroke-width="1.5"/>
+  <!-- Right sleeve -->
+  <path d="M275 165 L300 125 L320 140 Q325 180 315 200 L280 190" fill="#F3EDE3" stroke="#C4B8A8" stroke-width="1.5"/>
+  <!-- Ribbed collar -->
+  <path d="M170 130 Q200 148 230 130" fill="none" stroke="#C4B8A8" stroke-width="2.5"/>
+  <!-- Knit pattern - cable twist hint -->
+  <path d="M185 170 Q195 180 185 190 Q195 200 185 210" fill="none" stroke="#E8DDD0" stroke-width="2"/>
+  <path d="M215 170 Q205 180 215 190 Q205 200 215 210" fill="none" stroke="#E8DDD0" stroke-width="2"/>
+  <!-- Hem ribbing -->
+  <line x1="130" y1="285" x2="270" y2="285" stroke="#C4B8A8" stroke-width="1.2"/>
+  <line x1="130" y1="292" x2="270" y2="292" stroke="#C4B8A8" stroke-width="1.2"/>
+  <line x1="130" y1="299" x2="270" y2="299" stroke="#C4B8A8" stroke-width="1.2"/>
+  <!-- Cuff ribbing left -->
+  <line x1="80" y1="188" x2="88" y2="202" stroke="#C4B8A8" stroke-width="1"/>
+  <line x1="83" y1="185" x2="91" y2="199" stroke="#C4B8A8" stroke-width="1"/>
+  <!-- Cuff ribbing right -->
+  <line x1="320" y1="188" x2="312" y2="202" stroke="#C4B8A8" stroke-width="1"/>
+  <line x1="317" y1="185" x2="309" y2="199" stroke="#C4B8A8" stroke-width="1"/>
+  <text x="200" y="370" text-anchor="middle" font-family="'Sora', sans-serif" font-size="13" font-weight="600" letter-spacing="1" fill="#8B7D6B">Merino Sweater</text>
+</svg>

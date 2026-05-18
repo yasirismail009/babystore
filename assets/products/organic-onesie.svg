@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#F2D9D0"/>
+  <!-- Onesie body -->
+  <path d="M130 160 L100 120 L140 110 L160 130 L200 125 L240 130 L260 110 L300 120 L270 160 L260 320 L140 320 Z" fill="#FAF7F2" stroke="#E8BFB3" stroke-width="2"/>
+  <!-- Collar -->
+  <path d="M165 130 Q200 145 235 130" fill="none" stroke="#E8BFB3" stroke-width="2"/>
+  <!-- Sleeve left -->
+  <path d="M130 160 L100 120 L115 115 L145 155" fill="#F8F3EE" stroke="#E8BFB3" stroke-width="1.5"/>
+  <!-- Sleeve right -->
+  <path d="M270 160 L300 120 L285 115 L255 155" fill="#F8F3EE" stroke="#E8BFB3" stroke-width="1.5"/>
+  <!-- Snap buttons -->
+  <circle cx="195" cy="295" r="4" fill="#E8BFB3"/>
+  <circle cx="205" cy="295" r="4" fill="#E8BFB3"/>
+  <circle cx="195" cy="310" r="4" fill="#E8BFB3"/>
+  <circle cx="205" cy="310" r="4" fill="#E8BFB3"/>
+  <!-- Small embroidery flower -->
+  <circle cx="200" cy="200" r="8" fill="none" stroke="#C8D8C0" stroke-width="1.5"/>
+  <circle cx="200" cy="200" r="3" fill="#C8D8C0"/>
+  <!-- Label text -->
+  <text x="200" y="370" text-anchor="middle" font-family="'Sora', sans-serif" font-size="13" font-weight="600" letter-spacing="1" fill="#8B7D6B">Organic Onesie</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#C8D8E8"/>
+  <!-- Pants -->
+  <path d="M140 140 L260 140 L270 280 L215 280 L200 250 L185 280 L130 280 Z" fill="#FAF7F2" stroke="#A8C0D8" stroke-width="2"/>
+  <!-- Waistband -->
+  <rect x="135" y="135" width="130" height="20" rx="4" fill="#E8DDD0" stroke="#A8C0D8" stroke-width="1.5"/>
+  <!-- Elastic detail -->
+  <line x1="145" y1="142" x2="255" y2="142" stroke="#C4B8A8" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- Shirt folded -->
+  <rect x="130" y="80" width="140" height="55" rx="8" fill="#F8F3EE" stroke="#A8C0D8" stroke-width="1.5"/>
+  <!-- Collar -->
+  <path d="M172 80 L200 95 L228 80" fill="none" stroke="#A8C0D8" stroke-width="1.5"/>
+  <!-- Small stripe -->
+  <line x1="130" y1="105" x2="270" y2="105" stroke="#C8D8E8" stroke-width="2"/>
+  <line x1="130" y1="115" x2="270" y2="115" stroke="#C8D8E8" stroke-width="2"/>
+  <text x="200" y="370" text-anchor="middle" font-family="'Sora', sans-serif" font-size="13" font-weight="600" letter-spacing="1" fill="#8B7D6B">Linen Set</text>
+</svg>

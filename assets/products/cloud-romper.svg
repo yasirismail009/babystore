@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#D8D0E8"/>
+  <!-- Romper top -->
+  <path d="M145 125 Q200 110 255 125 L265 200 Q200 215 135 200 Z" fill="#FAF7F2" stroke="#B8B0D0" stroke-width="2"/>
+  <!-- Straps -->
+  <rect x="162" y="105" width="20" height="30" rx="6" fill="#FAF7F2" stroke="#B8B0D0" stroke-width="1.5"/>
+  <rect x="218" y="105" width="20" height="30" rx="6" fill="#FAF7F2" stroke="#B8B0D0" stroke-width="1.5"/>
+  <!-- Romper bottom left leg -->
+  <path d="M135 200 L130 290 L185 290 L200 230" fill="#F3EDE3" stroke="#B8B0D0" stroke-width="2"/>
+  <!-- Romper bottom right leg -->
+  <path d="M265 200 L270 290 L215 290 L200 230" fill="#F3EDE3" stroke="#B8B0D0" stroke-width="2"/>
+  <!-- Cloud print small -->
+  <path d="M178 165 Q183 158 190 163 Q193 156 200 160 Q205 154 210 159 Q216 157 218 163 Q221 168 217 172 L175 172 Q173 168 178 165 Z" fill="#D8D0E8" opacity="0.5"/>
+  <path d="M170 180 Q174 175 180 178 Q183 172 188 175 Q192 170 197 174 Q201 169 205 173 L207 180 L168 180 Z" fill="#D8D0E8" opacity="0.4"/>
+  <!-- Snap -->
+  <circle cx="197" cy="270" r="4" fill="#B8B0D0"/>
+  <circle cx="203" cy="270" r="4" fill="#B8B0D0"/>
+  <text x="200" y="370" text-anchor="middle" font-family="'Sora', sans-serif" font-size="13" font-weight="600" letter-spacing="1" fill="#8B7D6B">Cloud Romper</text>
+</svg>

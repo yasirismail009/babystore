@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#C8D8C0"/>
+  <!-- Cardigan body -->
+  <path d="M120 150 L95 115 L145 100 L170 125 L200 120 L230 125 L255 100 L305 115 L280 150 L275 300 L125 300 Z" fill="#FAF7F2" stroke="#A8C0A0" stroke-width="2"/>
+  <!-- Left sleeve -->
+  <path d="M120 150 L95 115 L80 130 L105 165" fill="#F3EDE3" stroke="#A8C0A0" stroke-width="1.5"/>
+  <!-- Right sleeve -->
+  <path d="M280 150 L305 115 L320 130 L295 165" fill="#F3EDE3" stroke="#A8C0A0" stroke-width="1.5"/>
+  <!-- Knit texture lines horizontal -->
+  <line x1="130" y1="160" x2="270" y2="160" stroke="#C8D8C0" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <line x1="128" y1="175" x2="272" y2="175" stroke="#C8D8C0" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <line x1="126" y1="190" x2="274" y2="190" stroke="#C8D8C0" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <line x1="125" y1="205" x2="275" y2="205" stroke="#C8D8C0" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <line x1="125" y1="220" x2="275" y2="220" stroke="#C8D8C0" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <line x1="125" y1="235" x2="275" y2="235" stroke="#C8D8C0" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <line x1="125" y1="250" x2="275" y2="250" stroke="#C8D8C0" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <line x1="125" y1="265" x2="275" y2="265" stroke="#C8D8C0" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <line x1="126" y1="280" x2="274" y2="280" stroke="#C8D8C0" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <!-- Buttons -->
+  <circle cx="200" cy="170" r="5" fill="none" stroke="#D4A853" stroke-width="1.5"/>
+  <circle cx="200" cy="195" r="5" fill="none" stroke="#D4A853" stroke-width="1.5"/>
+  <circle cx="200" cy="220" r="5" fill="none" stroke="#D4A853" stroke-width="1.5"/>
+  <circle cx="200" cy="245" r="5" fill="none" stroke="#D4A853" stroke-width="1.5"/>
+  <!-- Center opening -->
+  <line x1="200" y1="125" x2="200" y2="298" stroke="#E8DDD0" stroke-width="1"/>
+  <text x="200" y="370" text-anchor="middle" font-family="'Sora', sans-serif" font-size="13" font-weight="600" letter-spacing="1" fill="#8B7D6B">Knit Cardigan</text>
+</svg>

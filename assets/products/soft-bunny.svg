@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#F2D9D0"/>
+  <!-- Body -->
+  <ellipse cx="200" cy="260" rx="75" ry="85" fill="#FAF7F2" stroke="#E8BFB3" stroke-width="2"/>
+  <!-- Head -->
+  <ellipse cx="200" cy="155" rx="60" ry="58" fill="#FAF7F2" stroke="#E8BFB3" stroke-width="2"/>
+  <!-- Left ear -->
+  <ellipse cx="172" cy="90" rx="20" ry="48" fill="#FAF7F2" stroke="#E8BFB3" stroke-width="2"/>
+  <ellipse cx="172" cy="90" rx="11" ry="38" fill="#F2D9D0"/>
+  <!-- Right ear -->
+  <ellipse cx="228" cy="90" rx="20" ry="48" fill="#FAF7F2" stroke="#E8BFB3" stroke-width="2"/>
+  <ellipse cx="228" cy="90" rx="11" ry="38" fill="#F2D9D0"/>
+  <!-- Face -->
+  <circle cx="185" cy="148" r="5" fill="#C4B8A8"/>
+  <circle cx="215" cy="148" r="5" fill="#C4B8A8"/>
+  <ellipse cx="200" cy="165" rx="6" ry="4" fill="#F2D9D0"/>
+  <path d="M196 169 Q200 175 204 169" fill="none" stroke="#C4B8A8" stroke-width="1.5"/>
+  <!-- Tummy spot -->
+  <ellipse cx="200" cy="260" rx="40" ry="50" fill="#F8F0EC"/>
+  <!-- Arms -->
+  <ellipse cx="138" cy="255" rx="20" ry="35" fill="#FAF7F2" stroke="#E8BFB3" stroke-width="1.5" transform="rotate(-15 138 255)"/>
+  <ellipse cx="262" cy="255" rx="20" ry="35" fill="#FAF7F2" stroke="#E8BFB3" stroke-width="1.5" transform="rotate(15 262 255)"/>
+  <!-- Feet -->
+  <ellipse cx="175" cy="330" rx="28" ry="15" fill="#FAF7F2" stroke="#E8BFB3" stroke-width="1.5"/>
+  <ellipse cx="225" cy="330" rx="28" ry="15" fill="#FAF7F2" stroke="#E8BFB3" stroke-width="1.5"/>
+  <!-- Tail -->
+  <circle cx="200" cy="340" r="12" fill="#FAF7F2" stroke="#E8BFB3" stroke-width="1.5"/>
+  <text x="200" y="380" text-anchor="middle" font-family="'Sora', sans-serif" font-size="13" font-weight="600" letter-spacing="1" fill="#8B7D6B">Soft Bunny</text>
+</svg>

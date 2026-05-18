@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Minibee — Baby Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"/>
+<script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+
+<style>
+/* ───────── TOKENS ───────── */
+:root {
+  --cream: #FAF7F2; --parchment: #F3EDE3; --sand: #E8DDD0;
+  --warm-gray: #C4B8A8; --taupe: #8B7D6B; --charcoal: #2C2420;
+  --blush: #F2D9D0; --blush-deep: #E8BFB3;
+  --sage: #C8D8C0; --sage-deep: #A8C0A0;
+  --sky: #C8D8E8; --sky-deep: #A8C0D8;
+  --lavender: #D8D0E8;
+  --butter: #F0E8C8;
+  --honey: #D4A853; --honey-light: #E8C87A; --honey-dark: #B8883A;
+  --white: #FFFFFF;
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-xl: 32px; --r-pill: 9999px;
+  --shadow-sm: 0 2px 8px rgba(44,36,32,.08);
+  --shadow-md: 0 4px 20px rgba(44,36,32,.10);
+  --shadow-lg: 0 8px 40px rgba(44,36,32,.12);
+  --ease: cubic-bezier(0.16,1,0.3,1);
+}
+
+/* ───────── RESET ───────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-body);background:var(--cream);color:var(--charcoal);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+ul,ol{list-style:none}
+
+/* ───────── SCREEN MANAGER ───────── */
+.screen{display:none}
+.screen.active{display:block}
+
+/* ───────── NAV ───────── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(250,247,242,0.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--sand);
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;height:68px;
+}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-mark{
+  width:36px;height:36px;
+  background:var(--honey);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--white);
+  letter-spacing:-0.5px;
+}
+.logo-text{font-family:var(--font-display);font-size:18px;font-weight:800;letter-spacing:-0.5px;color:var(--charcoal)}
+.logo-sub{font-family:var(--font-body);font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--taupe)}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-family:var(--font-body);font-size:14px;font-weight:500;color:var(--taupe);transition:color .2s}
+.nav-links a:hover{color:var(--charcoal)}
+.nav-actions{display:flex;align-items:center;gap:16px}
+.nav-icon-btn{
+  width:40px;height:40px;border-radius:var(--r-md);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--taupe);transition:background .2s,color .2s;position:relative;
+}
+.nav-icon-btn:hover{background:var(--parchment);color:var(--charcoal)}
+.cart-badge{
+  position:absolute;top:6px;right:6px;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--honey);color:var(--white);
+  font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+
+/* ───────── HERO ───────── */
+.hero{
+  min-height:92vh;
+  background:linear-gradient(135deg, var(--cream) 0%, var(--parchment) 60%, var(--blush) 100%);
+  display:flex;align-items:center;position:relative;overflow:hidden;
+}
+.hero-bg-circle{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle, rgba(212,168,83,0.12) 0%, transparent 70%);
+}
+.hero-bg-circle.c1{width:700px;height:700px;top:-200px;right:-150px}
+.hero-bg-circle.c2{width:400px;height:400px;bottom:-100px;left:-100px;background:radial-gradient(circle,rgba(200,216,192,0.2) 0%,transparent 70%)}
+.hero-inner{
+  max-width:1280px;margin:0 auto;padding:80px 32px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;width:100%;
+}
+.hero-overline{
+  font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;
+  color:var(--honey);margin-bottom:20px;
+}
+.hero-h1{
+  font-family:var(--font-display);font-size:clamp(3rem,5vw,5rem);
+  font-weight:800;line-height:1.08;letter-spacing:-2px;color:var(--charcoal);
+  margin-bottom:24px;
+}
+.hero-h1 em{font-style:normal;color:var(--honey)}
+.hero-p{font-size:17px;line-height:1.7;color:var(--taupe);max-width:440px;margin-bottom:40px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 28px;border-radius:var(--r-pill);
+  background:var(--charcoal);color:var(--white);
+  font-family:var(--font-display);font-size:14px;font-weight:600;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(44,36,32,.2);background:#1a1410}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 28px;border-radius:var(--r-pill);
+  background:var(--white);color:var(--charcoal);
+  font-family:var(--font-display);font-size:14px;font-weight:600;
+  border:1.5px solid var(--sand);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease);
+}
+.btn-secondary:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.hero-trust{display:flex;gap:24px;margin-top:40px}
+.trust-pill{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,0.6);border:1px solid var(--sand);
+  font-size:12px;font-weight:500;color:var(--taupe);
+  backdrop-filter:blur(8px);
+}
+.trust-icon{width:16px;height:16px;color:var(--honey)}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+.hero-product-card{
+  width:360px;height:420px;border-radius:var(--r-xl);
+  background:var(--white);box-shadow:var(--shadow-lg);
+  overflow:hidden;position:relative;
+}
+.hero-product-card img{width:100%;height:100%;object-fit:cover}
+.hero-product-badge{
+  position:absolute;bottom:20px;left:20px;right:20px;
+  background:rgba(250,247,242,0.92);backdrop-filter:blur(12px);
+  border-radius:var(--r-lg);padding:16px 20px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.hero-badge-title{font-family:var(--font-display);font-size:14px;font-weight:700}
+.hero-badge-price{font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--honey)}
+.hero-float-card{
+  position:absolute;padding:12px 16px;border-radius:var(--r-md);
+  background:var(--white);box-shadow:var(--shadow-md);
+  font-size:12px;font-weight:600;
+}
+.hero-float-card.fc1{top:40px;right:-20px;display:flex;align-items:center;gap:8px}
+.hero-float-card.fc2{bottom:100px;left:-30px;font-family:var(--font-display)}
+.fc-dot{width:8px;height:8px;border-radius:50%;background:var(--sage-deep)}
+
+/* ───────── CATEGORIES ───────── */
+.section{padding:80px 32px}
+.section-inner{max-width:1280px;margin:0 auto}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.5rem);
+  font-weight:800;letter-spacing:-1px;
+}
+.section-link{font-size:13px;font-weight:600;color:var(--honey);display:flex;align-items:center;gap:4px}
+.section-overline{font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--honey);margin-bottom:10px}
+.categories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat-card{
+  border-radius:var(--r-xl);overflow:hidden;
+  position:relative;cursor:pointer;
+  aspect-ratio:3/4;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.cat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.cat-bg{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.cat-bg svg{width:75%;height:75%;opacity:0.85}
+.cat-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(44,36,32,.55) 0%, rgba(44,36,32,0) 50%);
+}
+.cat-label{
+  position:absolute;bottom:0;left:0;right:0;padding:20px;
+  font-family:var(--font-display);font-size:15px;font-weight:700;
+  color:var(--white);
+}
+.cat-label span{display:block;font-family:var(--font-body);font-size:11px;font-weight:400;opacity:.75;letter-spacing:1px;margin-top:2px}
+.cat-1{background:var(--blush)}
+.cat-2{background:var(--sky)}
+.cat-3{background:var(--sage)}
+.cat-4{background:var(--butter)}
+
+/* ───────── PRODUCT GRID ───────── */
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.prod-card{
+  border-radius:var(--r-lg);background:var(--white);
+  box-shadow:var(--shadow-sm);overflow:hidden;cursor:pointer;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.prod-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.prod-img{
+  aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.prod-img img{width:100%;height:100%;object-fit:cover}
+.prod-info{padding:16px}
+.prod-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.prod-name{font-family:var(--font-display);font-size:14px;font-weight:700;line-height:1.3}
+.prod-price{font-family:var(--font-display);font-size:15px;font-weight:800;color:var(--charcoal);white-space:nowrap}
+.prod-sub{font-size:12px;color:var(--taupe);margin-top:4px}
+.prod-actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.prod-wishlist{
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--parchment);color:var(--warm-gray);
+  transition:background .2s,color .2s;
+}
+.prod-wishlist:hover{background:var(--blush);color:var(--honey)}
+.prod-wishlist.active{background:var(--blush);color:var(--blush-deep)}
+.btn-add-cart{
+  flex:1;margin-left:10px;padding:9px 14px;
+  border-radius:var(--r-pill);background:var(--charcoal);color:var(--white);
+  font-size:12px;font-weight:600;letter-spacing:.3px;
+  transition:background .2s,transform .2s;
+}
+.btn-add-cart:hover{background:#1a1410;transform:scale(1.02)}
+.badge-new{
+  display:inline-block;padding:2px 8px;border-radius:var(--r-pill);
+  background:var(--honey);color:var(--white);font-size:9px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;margin-top:4px;
+}
+.badge-sale{
+  display:inline-block;padding:2px 8px;border-radius:var(--r-pill);
+  background:var(--blush-deep);color:var(--charcoal);font-size:9px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;margin-top:4px;
+}
+
+/* ───────── LIFESTYLE BAND ───────── */
+.lifestyle{
+  background:var(--charcoal);
+  padding:100px 32px;
+  position:relative;overflow:hidden;
+}
+.lifestyle-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg, #2C2420 60%, #3d2e28 100%);
+}
+.lifestyle-inner{max-width:1280px;margin:0 auto;position:relative;z-index:1}
+.lifestyle-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.lifestyle-overline{font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--honey);margin-bottom:16px}
+.lifestyle-h2{
+  font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:800;letter-spacing:-1.5px;color:var(--white);line-height:1.1;
+  margin-bottom:24px;
+}
+.lifestyle-p{font-size:16px;line-height:1.75;color:rgba(250,247,242,0.65);margin-bottom:36px}
+.lifestyle-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lifestyle-img-card{
+  border-radius:var(--r-lg);overflow:hidden;
+  aspect-ratio:3/4;
+  display:flex;align-items:center;justify-content:center;
+}
+.lifestyle-img-card:first-child{margin-top:40px}
+.lifestyle-img-card svg{width:80%;height:80%}
+
+/* ───────── VALUE PROPS ───────── */
+.values{background:var(--parchment);padding:64px 32px}
+.values-inner{max-width:1280px;margin:0 auto}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.value-item{text-align:center}
+.value-icon{
+  width:56px;height:56px;border-radius:var(--r-lg);margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--white);box-shadow:var(--shadow-sm);
+}
+.value-title{font-family:var(--font-display);font-size:15px;font-weight:700;margin-bottom:8px}
+.value-desc{font-size:13px;line-height:1.6;color:var(--taupe)}
+
+/* ───────── PREMIUM TOY BAND ───────── */
+.toy-band{
+  padding:80px 32px;
+  background:linear-gradient(to right, var(--sage) 0%, var(--cream) 100%);
+}
+.toy-band-inner{max-width:1280px;margin:0 auto}
+.toy-band-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.toy-band-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.toy-img-card{
+  border-radius:var(--r-lg);overflow:hidden;
+  aspect-ratio:1;background:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-sm);
+}
+.toy-img-card svg{width:80%;height:80%}
+
+/* ───────── JOURNAL / BLOG ───────── */
+.journal{background:var(--cream);padding:80px 32px}
+.journal-inner{max-width:1280px;margin:0 auto}
+.journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+.journal-card{
+  border-radius:var(--r-lg);overflow:hidden;cursor:pointer;
+  background:var(--white);box-shadow:var(--shadow-sm);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.journal-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.journal-img{
+  height:220px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:32px;font-weight:800;letter-spacing:-2px;
+  color:rgba(255,255,255,0.5);
+}
+.journal-img.j1{background:var(--blush)}
+.journal-img.j2{background:var(--sky)}
+.journal-img.j3{background:var(--sage)}
+.journal-body{padding:24px}
+.journal-tag{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--honey);margin-bottom:10px}
+.journal-title{font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.35;margin-bottom:10px}
+.journal-excerpt{font-size:13px;line-height:1.6;color:var(--taupe)}
+.journal-foot{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--sand)}
+.journal-avatar{width:28px;height:28px;border-radius:50%;background:var(--parchment);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.journal-author{font-size:11px;font-weight:600}
+.journal-date{font-size:11px;color:var(--taupe);margin-left:auto}
+
+/* ───────── INSTAGRAM ───────── */
+.instagram{background:var(--parchment);padding:80px 32px}
+.instagram-inner{max-width:1280px;margin:0 auto;text-align:center}
+.insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:40px}
+.insta-cell{
+  aspect-ratio:1;border-radius:var(--r-md);overflow:hidden;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .25s var(--ease),opacity .25s;
+  font-family:var(--font-display);font-size:20px;font-weight:800;letter-spacing:-1px;
+  color:rgba(255,255,255,0.4);
+}
+.insta-cell:hover{transform:scale(1.04);opacity:.85}
+.insta-cell:nth-child(1){background:var(--blush)}
+.insta-cell:nth-child(2){background:var(--sky)}
+.insta-cell:nth-child(3){background:var(--sage)}
+.insta-cell:nth-child(4){background:var(--butter)}
+.insta-cell:nth-child(5){background:var(--lavender)}
+.insta-cell:nth-child(6){background:var(--blush-deep)}
+.insta-handle{font-size:14px;font-weight:600;color:var(--taupe);margin-top:24px;display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* ───────── NEWSLETTER ───────── */
+.newsletter{
+  padding:80px 32px;
+  background:linear-gradient(135deg, var(--honey) 0%, var(--honey-dark) 100%);
+}
+.newsletter-inner{max-width:560px;margin:0 auto;text-align:center}
+.newsletter-h2{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;color:var(--white);letter-spacing:-1px;margin-bottom:12px}
+.newsletter-p{font-size:15px;color:rgba(255,255,255,.75);margin-bottom:32px}
+.newsletter-form{display:flex;gap:12px}
+.newsletter-input{
+  flex:1;padding:14px 20px;border-radius:var(--r-pill);
+  border:none;font-family:var(--font-body);font-size:14px;
+  background:rgba(255,255,255,0.2);color:var(--white);
+  backdrop-filter:blur(8px);outline:none;
+}
+.newsletter-input::placeholder{color:rgba(255,255,255,.6)}
+.newsletter-input:focus{background:rgba(255,255,255,0.28)}
+.newsletter-btn{
+  padding:14px 24px;border-radius:var(--r-pill);
+  background:var(--white);color:var(--charcoal);
+  font-family:var(--font-display);font-size:14px;font-weight:700;
+  transition:transform .2s,box-shadow .2s;
+  white-space:nowrap;
+}
+.newsletter-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.15)}
+
+/* ───────── FOOTER ───────── */
+footer{background:var(--charcoal);padding:64px 32px 32px}
+.footer-inner{max-width:1280px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-brand p{font-size:13px;line-height:1.7;color:rgba(250,247,242,.5);margin-top:16px;max-width:260px}
+.footer-col h5{font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:1px;color:var(--white);margin-bottom:20px}
+.footer-col li{margin-bottom:10px}
+.footer-col a{font-size:13px;color:rgba(250,247,242,.5);transition:color .2s}
+.footer-col a:hover{color:var(--honey)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:32px}
+.footer-copy{font-size:12px;color:rgba(250,247,242,.35)}
+.footer-social{display:flex;gap:12px}
+.social-btn{
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(250,247,242,.4);
+  transition:background .2s,color .2s;
+}
+.social-btn:hover{background:var(--honey);color:var(--white)}
+
+/* ───────── PRODUCT LISTING (PLP) ───────── */
+#screen-plp .plp-hero{
+  background:var(--parchment);padding:48px 32px;
+  border-bottom:1px solid var(--sand);
+}
+.plp-hero-inner{max-width:1280px;margin:0 auto}
+.breadcrumb{font-size:12px;color:var(--taupe);margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.breadcrumb span{color:var(--warm-gray)}
+.plp-title{font-family:var(--font-display);font-size:2.2rem;font-weight:800;letter-spacing:-1px}
+.plp-desc{font-size:14px;color:var(--taupe);margin-top:8px}
+.plp-body{max-width:1280px;margin:0 auto;padding:40px 32px}
+.plp-layout{display:grid;grid-template-columns:240px 1fr;gap:40px}
+.filters-sidebar{}
+.filter-group{margin-bottom:32px}
+.filter-group h4{font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.5px;margin-bottom:16px}
+.filter-pills{display:flex;flex-wrap:wrap;gap:8px}
+.filter-pill{
+  padding:6px 14px;border-radius:var(--r-pill);
+  border:1.5px solid var(--sand);font-size:12px;font-weight:500;
+  cursor:pointer;transition:all .2s;background:var(--white);
+}
+.filter-pill:hover,.filter-pill.active{background:var(--charcoal);border-color:var(--charcoal);color:var(--white)}
+.filter-color-swatch{
+  width:30px;height:30px;border-radius:50%;cursor:pointer;
+  border:2px solid transparent;transition:border-color .2s,transform .2s;
+}
+.filter-color-swatch:hover,.filter-color-swatch.active{border-color:var(--charcoal);transform:scale(1.1)}
+.filter-swatches{display:flex;gap:8px}
+.plp-grid-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.plp-count{font-size:13px;color:var(--taupe)}
+.sort-select{
+  padding:8px 32px 8px 14px;border-radius:var(--r-md);
+  border:1.5px solid var(--sand);font-size:13px;
+  background:var(--white);cursor:pointer;
+  appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238B7D6B' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+}
+
+/* ───────── PRODUCT DETAIL (PDP) ───────── */
+#screen-pdp .pdp-inner{max-width:1280px;margin:0 auto;padding:48px 32px}
+.pdp-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.pdp-gallery{}
+.pdp-main-img{
+  width:100%;aspect-ratio:1;border-radius:var(--r-xl);
+  overflow:hidden;background:var(--parchment);
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+}
+.pdp-main-img img,.pdp-main-img svg{width:80%;height:80%;object-fit:contain}
+.pdp-thumbs{display:flex;gap:12px}
+.pdp-thumb{
+  width:72px;height:72px;border-radius:var(--r-md);
+  overflow:hidden;border:2px solid transparent;cursor:pointer;
+  background:var(--parchment);display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s;
+}
+.pdp-thumb.active{border-color:var(--charcoal)}
+.pdp-thumb svg{width:60%;height:60%}
+.pdp-info{}
+.pdp-breadcrumb{font-size:12px;color:var(--taupe);margin-bottom:20px;display:flex;gap:8px}
+.pdp-name{font-family:var(--font-display);font-size:2rem;font-weight:800;letter-spacing:-1px;margin-bottom:8px}
+.pdp-rating{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.stars{color:var(--honey);font-size:14px;letter-spacing:1px}
+.pdp-review-count{font-size:13px;color:var(--taupe)}
+.pdp-price-row{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.pdp-price{font-family:var(--font-display);font-size:2rem;font-weight:800}
+.pdp-price-orig{font-size:16px;color:var(--warm-gray);text-decoration:line-through}
+.pdp-desc{font-size:15px;line-height:1.75;color:var(--taupe);margin-bottom:32px}
+.pdp-option-label{font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.5px;margin-bottom:12px}
+.size-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.size-pill{
+  min-width:44px;padding:8px 14px;border-radius:var(--r-md);
+  border:1.5px solid var(--sand);font-size:13px;font-weight:600;
+  cursor:pointer;text-align:center;background:var(--white);
+  transition:all .2s;
+}
+.size-pill:hover,.size-pill.active{background:var(--charcoal);border-color:var(--charcoal);color:var(--white)}
+.color-dots{display:flex;gap:10px;margin-bottom:32px}
+.color-dot{
+  width:32px;height:32px;border-radius:50%;cursor:pointer;
+  border:2px solid transparent;transition:border-color .2s,transform .2s;
+}
+.color-dot:hover,.color-dot.active{border-color:var(--charcoal);transform:scale(1.1)}
+.pdp-qty-row{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.qty-ctrl{display:flex;align-items:center;border:1.5px solid var(--sand);border-radius:var(--r-md);overflow:hidden}
+.qty-btn{width:40px;height:44px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:300;transition:background .2s}
+.qty-btn:hover{background:var(--parchment)}
+.qty-val{width:48px;text-align:center;font-family:var(--font-display);font-weight:700;font-size:15px}
+.pdp-ctas{display:flex;gap:12px;margin-bottom:32px}
+.btn-add-big{
+  flex:1;padding:16px;border-radius:var(--r-pill);
+  background:var(--charcoal);color:var(--white);
+  font-family:var(--font-display);font-size:15px;font-weight:700;
+  transition:background .2s,transform .2s;
+}
+.btn-add-big:hover{background:#1a1410;transform:scale(1.01)}
+.btn-wishlist-big{
+  width:52px;height:52px;border-radius:50%;
+  border:1.5px solid var(--sand);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--taupe);transition:border-color .2s,color .2s,background .2s;
+}
+.btn-wishlist-big:hover{border-color:var(--blush-deep);color:var(--blush-deep);background:var(--blush)}
+.pdp-delivery{
+  padding:20px;border-radius:var(--r-lg);background:var(--parchment);
+  display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.6;color:var(--taupe);
+}
+
+/* ───────── CART ───────── */
+#screen-cart .cart-inner{max-width:1000px;margin:0 auto;padding:48px 32px}
+.cart-title{font-family:var(--font-display);font-size:2rem;font-weight:800;letter-spacing:-1px;margin-bottom:40px}
+.cart-layout{display:grid;grid-template-columns:1fr 380px;gap:40px}
+.cart-items{}
+.cart-item{
+  display:flex;gap:20px;padding:24px 0;
+  border-bottom:1px solid var(--sand);
+}
+.cart-item-img{
+  width:100px;height:100px;border-radius:var(--r-md);
+  background:var(--parchment);flex-shrink:0;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.cart-item-img svg{width:75%;height:75%}
+.cart-item-info{flex:1}
+.cart-item-name{font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:4px}
+.cart-item-meta{font-size:13px;color:var(--taupe);margin-bottom:12px}
+.cart-item-row{display:flex;justify-content:space-between;align-items:center}
+.cart-item-price{font-family:var(--font-display);font-size:16px;font-weight:800}
+.cart-item-remove{font-size:12px;color:var(--warm-gray);text-decoration:underline;cursor:pointer}
+.cart-summary{background:var(--parchment);border-radius:var(--r-xl);padding:32px;height:fit-content}
+.cart-summary h3{font-family:var(--font-display);font-size:18px;font-weight:800;margin-bottom:24px}
+.cart-summary-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:14px;color:var(--taupe)}
+.cart-summary-row.total{font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--charcoal);border-top:1px solid var(--sand);padding-top:16px;margin-top:8px}
+.btn-checkout{
+  width:100%;padding:16px;border-radius:var(--r-pill);margin-top:20px;
+  background:var(--charcoal);color:var(--white);
+  font-family:var(--font-display);font-size:15px;font-weight:700;
+  transition:background .2s,transform .2s;
+}
+.btn-checkout:hover{background:#1a1410;transform:scale(1.01)}
+.cart-promo{display:flex;gap:8px;margin-top:16px}
+.promo-input{flex:1;padding:10px 14px;border-radius:var(--r-md);border:1.5px solid var(--sand);font-size:13px;background:var(--white);outline:none}
+.promo-btn{padding:10px 16px;border-radius:var(--r-md);background:var(--charcoal);color:var(--white);font-size:13px;font-weight:600}
+
+/* ───────── TOAST ───────── */
+.toast{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--charcoal);color:var(--white);
+  padding:14px 24px;border-radius:var(--r-pill);
+  font-family:var(--font-display);font-size:14px;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;
+  transition:all .4s var(--ease);z-index:999;
+  display:flex;align-items:center;gap:10px;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ───────── UTILS ───────── */
+.honey{color:var(--honey)}
+.mt-8{margin-top:32px}
+.divider{height:1px;background:var(--sand);margin:0}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="goHome()">
+      <div class="logo-mark">mb</div>
+      <div>
+        <div class="logo-text">minibee</div>
+        <div class="logo-sub">Baby Boutique</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="goHome();return false">Home</a></li>
+      <li><a href="#" onclick="goPlp('Clothing');return false">Clothing</a></li>
+      <li><a href="#" onclick="goPlp('Toys');return false">Toys</a></li>
+      <li><a href="#" onclick="goPlp('New Arrivals');return false">New Arrivals</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" title="Search"><i data-lucide="search" style="width:18px;height:18px"></i></button>
+      <button class="nav-icon-btn" title="Wishlist"><i data-lucide="heart" style="width:18px;height:18px"></i></button>
+      <button class="nav-icon-btn" title="Cart" onclick="goCart()">
+        <i data-lucide="shopping-bag" style="width:18px;height:18px"></i>
+        <span class="cart-badge" id="cartBadge">3</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     SCREEN: HOME
+═══════════════════════════════════════════════ -->
+<div id="screen-home" class="screen active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-overline">Spring / Summer Collection 2025</div>
+        <h1 class="hero-h1">Dressed for<br/>every <em>little</em><br/>adventure</h1>
+        <p class="hero-p">Premium organic baby clothing & educational toys crafted with love. Soft on skin, gentle on the planet, beautiful in every room.</p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="#" onclick="goPlp('New Arrivals');return false">
+            Shop Collection
+            <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+          </a>
+          <a class="btn-secondary" href="#" onclick="goPlp('Toys');return false">
+            Explore Toys
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-pill">
+            <i data-lucide="leaf" class="trust-icon"></i>
+            100% Organic
+          </div>
+          <div class="trust-pill">
+            <i data-lucide="shield-check" class="trust-icon"></i>
+            OEKO-TEX Certified
+          </div>
+          <div class="trust-pill">
+            <i data-lucide="truck" class="trust-icon"></i>
+            Free Shipping $60+
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-product-card" onclick="goPdp(0)">
+          <div style="width:100%;height:100%;background:var(--blush);display:flex;align-items:center;justify-content:center;">
+            <img src="../../assets/products/organic-onesie.svg" style="width:85%;height:85%;object-fit:contain" alt="Organic Onesie"/>
+          </div>
+          <div class="hero-product-badge">
+            <div>
+              <div class="hero-badge-title">Organic Onesie</div>
+              <div style="font-size:12px;color:var(--taupe);margin-top:2px">0–24 months</div>
+            </div>
+            <div class="hero-badge-price">$34</div>
+          </div>
+        </div>
+        <div class="hero-float-card fc1">
+          <div class="fc-dot"></div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:13px;font-weight:700">★ 4.9</div>
+            <div style="font-size:10px;color:var(--taupe)">2,400+ Reviews</div>
+          </div>
+        </div>
+        <div class="hero-float-card fc2" style="font-size:13px;color:var(--taupe)">
+          <div style="font-family:var(--font-display);font-weight:700;color:var(--charcoal);font-size:15px">New Drop</div>
+          <div>Knit Cardigan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" style="background:var(--cream)">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <div class="section-overline">Browse by Category</div>
+          <h2 class="section-title">Shop the Collection</h2>
+        </div>
+        <a class="section-link" href="#" onclick="goPlp('All');return false">View All <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-card cat-1" onclick="goPlp('Newborn')">
+          <div class="cat-bg">
+            <img src="../../assets/products/organic-onesie.svg" style="width:75%;height:75%;object-fit:contain" alt=""/>
+          </div>
+          <div class="cat-overlay"></div>
+          <div class="cat-label">Newborn Essentials<span>0–3 months</span></div>
+        </div>
+        <div class="cat-card cat-2" onclick="goPlp('Clothing')">
+          <div class="cat-bg">
+            <img src="../../assets/products/linen-set.svg" style="width:75%;height:75%;object-fit:contain" alt=""/>
+          </div>
+          <div class="cat-overlay"></div>
+          <div class="cat-label">Baby Clothing<span>0–24 months</span></div>
+        </div>
+        <div class="cat-card cat-3" onclick="goPlp('Toys')">
+          <div class="cat-bg">
+            <img src="../../assets/products/woodland-toy.svg" style="width:65%;height:65%;object-fit:contain" alt=""/>
+          </div>
+          <div class="cat-overlay"></div>
+          <div class="cat-label">Wooden Toys<span>Montessori-inspired</span></div>
+        </div>
+        <div class="cat-card cat-4" onclick="goPlp('Soft Toys')">
+          <div class="cat-bg">
+            <img src="../../assets/products/soft-bunny.svg" style="width:75%;height:75%;object-fit:contain" alt=""/>
+          </div>
+          <div class="cat-overlay"></div>
+          <div class="cat-label">Soft Toys<span>Cuddly companions</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section" style="background:var(--parchment)">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <div class="section-overline">Hand-picked for you</div>
+          <h2 class="section-title">Bestsellers</h2>
+        </div>
+        <a class="section-link" href="#" onclick="goPlp('All');return false">See All <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a>
+      </div>
+      <div class="products-grid" id="home-products"></div>
+    </div>
+  </section>
+
+  <!-- LIFESTYLE BAND -->
+  <section class="lifestyle">
+    <div class="lifestyle-bg"></div>
+    <div class="lifestyle-inner">
+      <div class="lifestyle-grid">
+        <div>
+          <div class="lifestyle-overline">Crafted with intention</div>
+          <h2 class="lifestyle-h2">Soft on skin.<br/>Kind to the planet.<br/>Beautiful always.</h2>
+          <p class="lifestyle-p">Every piece in our collection is crafted from GOTS-certified organic cotton and responsibly sourced materials. We believe the best start in life begins with the softest touch.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn-primary" href="#" onclick="goPlp('Clothing');return false">Shop Clothing</a>
+            <a class="btn-secondary" href="#" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:rgba(250,247,242,0.8)">Our Story</a>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px">
+            <div>
+              <div style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--honey)">98%</div>
+              <div style="font-size:13px;color:rgba(250,247,242,.55);margin-top:4px">Customer satisfaction</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--honey)">12k+</div>
+              <div style="font-size:13px;color:rgba(250,247,242,.55);margin-top:4px">Happy families</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--honey)">100%</div>
+              <div style="font-size:13px;color:rgba(250,247,242,.55);margin-top:4px">Organic materials</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--honey)">0</div>
+              <div style="font-size:13px;color:rgba(250,247,242,.55);margin-top:4px">Harmful chemicals</div>
+            </div>
+          </div>
+        </div>
+        <div class="lifestyle-imgs">
+          <div class="lifestyle-img-card" style="background:var(--blush)">
+            <img src="../../assets/products/knit-cardigan.svg" style="width:80%;height:80%;object-fit:contain" alt=""/>
+          </div>
+          <div class="lifestyle-img-card" style="background:var(--sky);margin-top:40px">
+            <img src="../../assets/products/merino-sweater.svg" style="width:80%;height:80%;object-fit:contain" alt=""/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE PROPS -->
+  <section class="values">
+    <div class="values-inner">
+      <div class="values-grid">
+        <div class="value-item">
+          <div class="value-icon"><i data-lucide="leaf" style="width:24px;height:24px;color:var(--sage-deep)"></i></div>
+          <div class="value-title">100% Organic</div>
+          <p class="value-desc">GOTS-certified cotton and natural dyes. Nothing harsh, ever.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-icon"><i data-lucide="truck" style="width:24px;height:24px;color:var(--sky-deep)"></i></div>
+          <div class="value-title">Free Shipping</div>
+          <p class="value-desc">Complimentary delivery on all orders over $60. Worldwide.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-icon"><i data-lucide="refresh-ccw" style="width:24px;height:24px;color:var(--blush-deep)"></i></div>
+          <div class="value-title">Easy Returns</div>
+          <p class="value-desc">30-day hassle-free returns. Your trust is our priority.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-icon"><i data-lucide="shield-check" style="width:24px;height:24px;color:var(--honey)"></i></div>
+          <div class="value-title">Safety First</div>
+          <p class="value-desc">OEKO-TEX Standard 100. Tested for safety, certified for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOY BAND -->
+  <section class="toy-band">
+    <div class="toy-band-inner">
+      <div class="toy-band-grid">
+        <div>
+          <div class="section-overline">Educational Play</div>
+          <h2 class="section-title" style="margin-bottom:16px">Toys that<br/>grow with them</h2>
+          <p style="font-size:15px;line-height:1.75;color:var(--taupe);margin-bottom:32px">Montessori-inspired wooden toys that spark curiosity, develop fine motor skills, and make every playful moment meaningful. Sustainably sourced. Endlessly loved.</p>
+          <a class="btn-primary" href="#" onclick="goPlp('Toys');return false">Shop Toys</a>
+        </div>
+        <div class="toy-band-imgs">
+          <div class="toy-img-card">
+            <img src="../../assets/products/woodland-toy.svg" style="width:80%;height:80%;object-fit:contain" alt=""/>
+          </div>
+          <div class="toy-img-card">
+            <img src="../../assets/products/sensory-blocks.svg" style="width:80%;height:80%;object-fit:contain" alt=""/>
+          </div>
+          <div class="toy-img-card">
+            <img src="../../assets/products/soft-bunny.svg" style="width:80%;height:80%;object-fit:contain" alt=""/>
+          </div>
+          <div class="toy-img-card" style="background:var(--butter)">
+            <div style="text-align:center;padding:20px">
+              <div style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--honey)">20+</div>
+              <div style="font-size:12px;color:var(--taupe);margin-top:4px">Toy styles</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="journal">
+    <div class="journal-inner">
+      <div class="section-head">
+        <div>
+          <div class="section-overline">Minibee Journal</div>
+          <h2 class="section-title">Stories & Guides</h2>
+        </div>
+        <a class="section-link" href="#">Read All <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a>
+      </div>
+      <div class="journal-grid">
+        <div class="journal-card">
+          <div class="journal-img j1">SS25</div>
+          <div class="journal-body">
+            <div class="journal-tag">Style Guide</div>
+            <div class="journal-title">Dressing Baby for Spring: The Layering Guide</div>
+            <div class="journal-excerpt">From morning chills to afternoon sun, learn how to layer organically for a comfortable, stylish day out with your little one.</div>
+            <div class="journal-foot">
+              <div class="journal-avatar">M</div>
+              <div class="journal-author">Maja L.</div>
+              <div class="journal-date">May 12</div>
+            </div>
+          </div>
+        </div>
+        <div class="journal-card">
+          <div class="journal-img j2">PLAY</div>
+          <div class="journal-body">
+            <div class="journal-tag">Development</div>
+            <div class="journal-title">Why Wooden Toys Matter in Your Baby's First Year</div>
+            <div class="journal-excerpt">Montessori educators share why simple, open-ended wooden toys outperform plastic in early childhood development.</div>
+            <div class="journal-foot">
+              <div class="journal-avatar">S</div>
+              <div class="journal-author">Sara E.</div>
+              <div class="journal-date">May 5</div>
+            </div>
+          </div>
+        </div>
+        <div class="journal-card">
+          <div class="journal-img j3">CARE</div>
+          <div class="journal-body">
+            <div class="journal-tag">Care Guide</div>
+            <div class="journal-title">How to Wash Organic Baby Clothes the Right Way</div>
+            <div class="journal-excerpt">Keep those tiny garments looking fresh and feeling soft wash after wash with our simple organic care routine.</div>
+            <div class="journal-foot">
+              <div class="journal-avatar">A</div>
+              <div class="journal-author">Anna K.</div>
+              <div class="journal-date">Apr 28</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM GALLERY -->
+  <section class="instagram">
+    <div class="instagram-inner">
+      <div class="section-overline">@minibee.boutique</div>
+      <h2 class="section-title" style="margin-top:8px">Follow the Journey</h2>
+      <p style="font-size:15px;color:var(--taupe);margin-top:12px">Real families, real moments. Tag #minibee to be featured.</p>
+      <div class="insta-grid">
+        <div class="insta-cell"><img src="../../assets/products/organic-onesie.svg" style="width:80%;height:80%;object-fit:contain" alt=""/></div>
+        <div class="insta-cell"><img src="../../assets/products/cloud-romper.svg" style="width:80%;height:80%;object-fit:contain" alt=""/></div>
+        <div class="insta-cell"><img src="../../assets/products/woodland-toy.svg" style="width:80%;height:80%;object-fit:contain" alt=""/></div>
+        <div class="insta-cell"><img src="../../assets/products/knit-cardigan.svg" style="width:80%;height:80%;object-fit:contain" alt=""/></div>
+        <div class="insta-cell"><img src="../../assets/products/soft-bunny.svg" style="width:80%;height:80%;object-fit:contain" alt=""/></div>
+        <div class="insta-cell"><img src="../../assets/products/sensory-blocks.svg" style="width:80%;height:80%;object-fit:contain" alt=""/></div>
+      </div>
+      <div class="insta-handle">
+        <i data-lucide="instagram" style="width:18px;height:18px"></i>
+        @minibee.boutique
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div style="font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:16px">Join the Hive</div>
+      <h2 class="newsletter-h2">10% off your<br/>first order</h2>
+      <p class="newsletter-p">Subscribe for new arrivals, care guides, and exclusive offers for Minibee families.</p>
+      <div class="newsletter-form">
+        <input class="newsletter-input" type="email" placeholder="your@email.com"/>
+        <button class="newsletter-btn" onclick="showToast('🎉 Welcome to the Hive! Check your inbox.')">Subscribe</button>
+      </div>
+      <p style="font-size:11px;color:rgba(255,255,255,.45);margin-top:16px">No spam. Unsubscribe anytime. We respect your inbox.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;background:var(--honey);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:14px;font-weight:800;color:white">mb</div>
+            <div style="font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--white)">minibee</div>
+          </div>
+          <p>Premium organic baby clothing and educational toys. Crafted with love for your littlest adventure.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Shop</h5>
+          <ul>
+            <li><a href="#" onclick="goPlp('New Arrivals');return false">New Arrivals</a></li>
+            <li><a href="#" onclick="goPlp('Clothing');return false">Clothing</a></li>
+            <li><a href="#" onclick="goPlp('Toys');return false">Toys</a></li>
+            <li><a href="#">Gift Sets</a></li>
+            <li><a href="#">Sale</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Help</h5>
+          <ul>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Certifications</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2025 Minibee Baby Boutique. All rights reserved.</div>
+        <div class="footer-social">
+          <a class="social-btn" href="#"><i data-lucide="instagram" style="width:16px;height:16px"></i></a>
+          <a class="social-btn" href="#"><i data-lucide="facebook" style="width:16px;height:16px"></i></a>
+          <a class="social-btn" href="#"><i data-lucide="twitter" style="width:16px;height:16px"></i></a>
+          <a class="social-btn" href="#"><i data-lucide="pinterest" style="width:16px;height:16px"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /screen-home -->
+
+
+<!-- ═══════════════════════════════════════════
+     SCREEN: PLP
+═══════════════════════════════════════════════ -->
+<div id="screen-plp" class="screen">
+  <div class="plp-hero">
+    <div class="plp-hero-inner">
+      <div class="breadcrumb">
+        <a href="#" onclick="goHome();return false">Home</a>
+        <span>›</span>
+        <span id="plp-breadcrumb">Clothing</span>
+      </div>
+      <h1 class="plp-title" id="plp-title">Clothing</h1>
+      <p class="plp-desc">Soft, sustainable pieces for every stage of your little one's journey.</p>
+    </div>
+  </div>
+  <div class="plp-body">
+    <div class="plp-layout">
+      <aside class="filters-sidebar">
+        <div class="filter-group">
+          <h4>Age</h4>
+          <div class="filter-pills">
+            <div class="filter-pill active" onclick="toggleFilter(this)">All</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">0–3m</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">3–6m</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">6–12m</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">1–2y</div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <h4>Category</h4>
+          <div class="filter-pills">
+            <div class="filter-pill active" onclick="toggleFilter(this)">All</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">Onesies</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">Rompers</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">Sets</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">Knitwear</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">Toys</div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <h4>Color</h4>
+          <div class="filter-swatches">
+            <div class="filter-color-swatch active" style="background:var(--blush)" onclick="toggleSwatch(this)" title="Blush"></div>
+            <div class="filter-color-swatch" style="background:var(--sage)" onclick="toggleSwatch(this)" title="Sage"></div>
+            <div class="filter-color-swatch" style="background:var(--sky)" onclick="toggleSwatch(this)" title="Sky"></div>
+            <div class="filter-color-swatch" style="background:var(--lavender)" onclick="toggleSwatch(this)" title="Lavender"></div>
+            <div class="filter-color-swatch" style="background:var(--cream);border:1.5px solid var(--sand)" onclick="toggleSwatch(this)" title="Cream"></div>
+            <div class="filter-color-swatch" style="background:var(--charcoal)" onclick="toggleSwatch(this)" title="Charcoal"></div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <h4>Price</h4>
+          <div class="filter-pills">
+            <div class="filter-pill" onclick="toggleFilter(this)">Under $30</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">$30–$60</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">$60–$100</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">$100+</div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <h4>Material</h4>
+          <div class="filter-pills">
+            <div class="filter-pill" onclick="toggleFilter(this)">Organic Cotton</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">Linen</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">Merino</div>
+            <div class="filter-pill" onclick="toggleFilter(this)">Bamboo</div>
+          </div>
+        </div>
+      </aside>
+      <div>
+        <div class="plp-grid-header">
+          <div class="plp-count" id="plp-count">Showing 8 products</div>
+          <select class="sort-select">
+            <option>Best Selling</option>
+            <option>New Arrivals</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+          </select>
+        </div>
+        <div class="products-grid" id="plp-products"></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /screen-plp -->
+
+
+<!-- ═══════════════════════════════════════════
+     SCREEN: PDP
+═══════════════════════════════════════════════ -->
+<div id="screen-pdp" class="screen">
+  <div class="pdp-inner">
+    <div style="margin-bottom:20px">
+      <div class="pdp-breadcrumb">
+        <a href="#" onclick="goHome();return false">Home</a>
+        <span>›</span>
+        <a href="#" id="pdp-cat-link">Clothing</a>
+        <span>›</span>
+        <span id="pdp-breadcrumb-name">Product</span>
+      </div>
+    </div>
+    <div class="pdp-grid">
+      <div class="pdp-gallery">
+        <div class="pdp-main-img" id="pdp-main-img">
+          <!-- filled by JS -->
+        </div>
+        <div class="pdp-thumbs" id="pdp-thumbs">
+          <!-- filled by JS -->
+        </div>
+      </div>
+      <div class="pdp-info">
+        <div class="pdp-name" id="pdp-name">Organic Onesie</div>
+        <div class="pdp-rating">
+          <div class="stars">★★★★★</div>
+          <div class="pdp-review-count" id="pdp-reviews">4.9 · 248 reviews</div>
+        </div>
+        <div class="pdp-price-row">
+          <div class="pdp-price" id="pdp-price">$34</div>
+          <div class="pdp-price-orig" id="pdp-orig"></div>
+        </div>
+        <p class="pdp-desc" id="pdp-desc">Soft-washed GOTS-certified organic cotton. Envelope neckline for easy dressing, triple-snap closure at the bottom. Pre-washed for extra softness.</p>
+        <div class="pdp-option-label">Size</div>
+        <div class="size-pills">
+          <div class="size-pill" onclick="selectSize(this)">NB</div>
+          <div class="size-pill active" onclick="selectSize(this)">0–3m</div>
+          <div class="size-pill" onclick="selectSize(this)">3–6m</div>
+          <div class="size-pill" onclick="selectSize(this)">6–12m</div>
+          <div class="size-pill" onclick="selectSize(this)">12–18m</div>
+          <div class="size-pill" onclick="selectSize(this)">18–24m</div>
+        </div>
+        <div class="pdp-option-label">Color</div>
+        <div class="color-dots" id="pdp-colors">
+          <div class="color-dot active" style="background:var(--blush)" onclick="selectColor(this)"></div>
+          <div class="color-dot" style="background:var(--sage)" onclick="selectColor(this)"></div>
+          <div class="color-dot" style="background:var(--sky)" onclick="selectColor(this)"></div>
+          <div class="color-dot" style="background:var(--cream);border:1.5px solid var(--sand)" onclick="selectColor(this)"></div>
+        </div>
+        <div class="pdp-qty-row">
+          <div class="pdp-option-label" style="margin-bottom:0">Qty</div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <div class="qty-val" id="pdp-qty">1</div>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+        <div class="pdp-ctas">
+          <button class="btn-add-big" onclick="addToCart()">Add to Cart</button>
+          <button class="btn-wishlist-big"><i data-lucide="heart" style="width:20px;height:20px"></i></button>
+        </div>
+        <div class="pdp-delivery">
+          <i data-lucide="truck" style="width:18px;height:18px;color:var(--honey);flex-shrink:0;margin-top:2px"></i>
+          <div><strong>Free delivery</strong> on orders over $60. Estimated 3–5 business days. Express available at checkout.</div>
+        </div>
+        <div style="margin-top:20px;padding:20px;border-radius:var(--r-lg);background:var(--parchment)">
+          <div style="font-family:var(--font-display);font-size:13px;font-weight:700;margin-bottom:12px">Why Minibee?</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--taupe)"><i data-lucide="leaf" style="width:14px;height:14px;color:var(--sage-deep)"></i> GOTS-certified organic cotton</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--taupe)"><i data-lucide="shield-check" style="width:14px;height:14px;color:var(--honey)"></i> OEKO-TEX Standard 100 certified</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--taupe)"><i data-lucide="recycle" style="width:14px;height:14px;color:var(--sky-deep)"></i> Plastic-free, recycled packaging</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /screen-pdp -->
+
+
+<!-- ═══════════════════════════════════════════
+     SCREEN: CART
+═══════════════════════════════════════════════ -->
+<div id="screen-cart" class="screen">
+  <div class="cart-inner">
+    <h1 class="cart-title">Your Bag <span style="font-size:1.2rem;font-weight:400;color:var(--taupe)">(<span id="cart-count">3</span> items)</span></h1>
+    <div class="cart-layout">
+      <div class="cart-items" id="cart-items-list">
+        <!-- filled by JS -->
+      </div>
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="cart-summary-row"><span>Subtotal</span><span id="cart-subtotal">$97.00</span></div>
+        <div class="cart-summary-row"><span>Shipping</span><span style="color:var(--sage-deep)">Free</span></div>
+        <div class="cart-summary-row"><span>Discount</span><span style="color:var(--blush-deep)">−$0.00</span></div>
+        <div class="cart-summary-row total"><span>Total</span><span id="cart-total">$97.00</span></div>
+        <button class="btn-checkout" onclick="showToast('✓ Order placed! Thank you for shopping Minibee.')">Checkout Securely</button>
+        <div class="cart-promo">
+          <input class="promo-input" type="text" placeholder="Promo code"/>
+          <button class="promo-btn" onclick="showToast('Code applied: HIVE10 — 10% off!')">Apply</button>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:20px">
+          <i data-lucide="credit-card" style="width:20px;height:20px;color:var(--warm-gray)"></i>
+          <i data-lucide="shield" style="width:20px;height:20px;color:var(--warm-gray)"></i>
+          <i data-lucide="lock" style="width:20px;height:20px;color:var(--warm-gray)"></i>
+        </div>
+        <p style="font-size:11px;color:var(--warm-gray);text-align:center;margin-top:8px">Secure checkout · SSL encrypted</p>
+      </div>
+    </div>
+  </div>
+</div><!-- /screen-cart -->
+
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i data-lucide="check-circle" style="width:18px;height:18px;color:var(--honey)"></i>
+  <span id="toast-msg">Added to cart!</span>
+</div>
+
+
+<script>
+// ─── DATA ───────────────────────────────────────────
+const PRODUCTS = [
+  { id:0, name:'Organic Onesie', price:34, category:'Clothing', age:'0–3m', material:'Organic Cotton', desc:'Soft-washed GOTS-certified organic cotton. Envelope neckline for easy dressing, triple-snap closure at the bottom.', img:'../../assets/products/organic-onesie.svg', bg:'#F2D9D0', badge:'new', reviews:'4.9 · 248 reviews', orig:null },
+  { id:1, name:'Linen Set', price:58, category:'Clothing', age:'3–6m', material:'Linen', desc:'Breathable linen top + pants set. Perfect for warm-weather outings. GOTS certified.', img:'../../assets/products/linen-set.svg', bg:'#C8D8E8', badge:null, reviews:'4.8 · 183 reviews', orig:null },
+  { id:2, name:'Knit Cardigan', price:49, category:'Clothing', age:'6–12m', material:'Merino', desc:'Heirloom-quality hand-finished merino knit. Gold button closures. Gentle machine wash.', img:'../../assets/products/knit-cardigan.svg', bg:'#C8D8C0', badge:'new', reviews:'4.9 · 312 reviews', orig:62 },
+  { id:3, name:'Cloud Romper', price:42, category:'Clothing', age:'0–6m', material:'Organic Cotton', desc:'Ultra-soft cloud-print romper. Adjustable straps, poppers at the crotch for easy changes.', img:'../../assets/products/cloud-romper.svg', bg:'#D8D0E8', badge:null, reviews:'4.7 · 99 reviews', orig:null },
+  { id:4, name:'Woodland Stacker', price:45, category:'Toys', age:'6m+', material:'Wood', desc:'8-piece FSC-certified beech wood stacking toy. Non-toxic, water-based paints. Montessori-inspired.', img:'../../assets/products/woodland-toy.svg', bg:'#F0E8C8', badge:null, reviews:'5.0 · 421 reviews', orig:null },
+  { id:5, name:'Soft Bunny', price:36, category:'Toys', age:'0m+', material:'Organic Cotton', desc:'Hand-sewn organic cotton plush bunny. Hypoallergenic filling. Machine washable.', img:'../../assets/products/soft-bunny.svg', bg:'#F2D9D0', badge:'new', reviews:'4.9 · 558 reviews', orig:null },
+  { id:6, name:'Merino Sweater', price:68, category:'Clothing', age:'12–24m', material:'Merino', desc:'Lightweight extra-fine merino. Temperature-regulating for all-day comfort. Rib-knit cuffs and hem.', img:'../../assets/products/merino-sweater.svg', bg:'#E8DDD0', badge:null, reviews:'4.8 · 201 reviews', orig:85 },
+  { id:7, name:'Sensory Blocks', price:52, category:'Toys', age:'6m+', material:'Wood', desc:'6 hand-finished beech wood blocks with different textures and weights. Promotes sensory exploration.', img:'../../assets/products/sensory-blocks.svg', bg:'#C8D8C0', badge:null, reviews:'4.9 · 374 reviews', orig:null },
+];
+
+let cartItems = [
+  { product: PRODUCTS[0], qty:1, size:'0–3m' },
+  { product: PRODUCTS[2], qty:1, size:'6–12m' },
+  { product: PRODUCTS[5], qty:1, size:'One Size' },
+];
+let pdpQty = 1;
+let currentPdpProduct = null;
+
+// ─── NAVIGATION ───────────────────────────────────
+function goHome(){showScreen('home');window.scrollTo(0,0)}
+function goPlp(cat){
+  document.getElementById('plp-title').textContent = cat==='All'?'All Products':cat;
+  document.getElementById('plp-breadcrumb').textContent = cat==='All'?'All Products':cat;
+  renderPlp(cat);
+  showScreen('plp');
+  window.scrollTo(0,0);
+}
+function goPdp(id){
+  currentPdpProduct = PRODUCTS[id];
+  renderPdp(PRODUCTS[id]);
+  showScreen('pdp');
+  window.scrollTo(0,0);
+}
+function goCart(){
+  renderCart();
+  showScreen('cart');
+  window.scrollTo(0,0);
+}
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+}
+
+// ─── PRODUCT CARD ───────────────────────────────────
+function productCardHTML(p, clickFn){
+  return `<div class="prod-card" onclick="${clickFn}(${p.id})">
+    <div class="prod-img" style="background:${p.bg}">
+      <img src="${p.img}" alt="${p.name}" style="width:85%;height:85%;object-fit:contain"/>
+    </div>
+    <div class="prod-info">
+      <div class="prod-meta">
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-price">$${p.price}</div>
+      </div>
+      <div class="prod-sub">${p.age} · ${p.material}</div>
+      ${p.badge==='new'?'<span class="badge-new">New</span>':''}
+      ${p.orig?'<span class="badge-sale">Sale</span>':''}
+      <div class="prod-actions">
+        <button class="prod-wishlist" onclick="event.stopPropagation();toggleWishlist(this)">
+          <i data-lucide="heart" style="width:15px;height:15px"></i>
+        </button>
+        <button class="btn-add-cart" onclick="event.stopPropagation();quickAdd(${p.id})">Add to Bag</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─── HOME ───────────────────────────────────────────
+function renderHome(){
+  const el = document.getElementById('home-products');
+  if(el) el.innerHTML = PRODUCTS.slice(0,4).map(p=>productCardHTML(p,'goPdp')).join('');
+}
+
+// ─── PLP ───────────────────────────────────────────
+function renderPlp(cat){
+  const list = cat==='All'||cat==='New Arrivals' ? PRODUCTS : PRODUCTS.filter(p=>p.category===cat||p.name.includes(cat));
+  const el = document.getElementById('plp-products');
+  if(el) el.innerHTML = list.map(p=>productCardHTML(p,'goPdp')).join('');
+  const ct = document.getElementById('plp-count');
+  if(ct) ct.textContent = `Showing ${list.length} products`;
+}
+
+// ─── PDP ───────────────────────────────────────────
+function renderPdp(p){
+  document.getElementById('pdp-name').textContent = p.name;
+  document.getElementById('pdp-reviews').textContent = p.reviews;
+  document.getElementById('pdp-price').textContent = '$'+p.price;
+  document.getElementById('pdp-orig').textContent = p.orig ? '$'+p.orig : '';
+  document.getElementById('pdp-desc').textContent = p.desc;
+  document.getElementById('pdp-breadcrumb-name').textContent = p.name;
+  document.getElementById('pdp-cat-link').textContent = p.category;
+  pdpQty=1; document.getElementById('pdp-qty').textContent='1';
+
+  // Main image
+  document.getElementById('pdp-main-img').innerHTML =
+    `<img src="${p.img}" style="width:80%;height:80%;object-fit:contain" alt="${p.name}"/>`;
+
+  // Thumbnails — show this product + 2 related
+  const related = PRODUCTS.filter(x=>x.id!==p.id).slice(0,3);
+  const thumbItems = [p,...related];
+  document.getElementById('pdp-thumbs').innerHTML = thumbItems.map((t,i)=>
+    `<div class="pdp-thumb ${i===0?'active':''}" onclick="switchThumb(this,'${t.img}')">
+       <img src="${t.img}" style="width:60%;height:60%;object-fit:contain" alt=""/>
+     </div>`
+  ).join('');
+}
+function switchThumb(el,src){
+  document.querySelectorAll('.pdp-thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('pdp-main-img').innerHTML = `<img src="${src}" style="width:80%;height:80%;object-fit:contain"/>`;
+}
+
+// ─── CART ───────────────────────────────────────────
+function renderCart(){
+  const el = document.getElementById('cart-items-list');
+  el.innerHTML = cartItems.map((ci,i)=>`
+    <div class="cart-item">
+      <div class="cart-item-img">
+        <img src="${ci.product.img}" style="width:75%;height:75%;object-fit:contain" alt=""/>
+      </div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${ci.product.name}</div>
+        <div class="cart-item-meta">Size: ${ci.size} · ${ci.product.material}</div>
+        <div class="cart-item-row">
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeCartQty(${i},-1)">−</button>
+            <div class="qty-val">${ci.qty}</div>
+            <button class="qty-btn" onclick="changeCartQty(${i},1)">+</button>
+          </div>
+          <div class="cart-item-price">$${ci.product.price * ci.qty}</div>
+        </div>
+        <div class="cart-item-row" style="margin-top:8px">
+          <span class="cart-item-remove" onclick="removeCartItem(${i})">Remove</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  updateCartTotals();
+  lucide.createIcons();
+}
+function changeCartQty(i,d){
+  cartItems[i].qty = Math.max(1, cartItems[i].qty+d);
+  renderCart();
+}
+function removeCartItem(i){
+  cartItems.splice(i,1);
+  updateCartBadge();
+  renderCart();
+}
+function updateCartTotals(){
+  const sub = cartItems.reduce((s,ci)=>s+ci.product.price*ci.qty,0);
+  document.getElementById('cart-subtotal').textContent='$'+sub.toFixed(2);
+  document.getElementById('cart-total').textContent='$'+sub.toFixed(2);
+  document.getElementById('cart-count').textContent=cartItems.reduce((s,ci)=>s+ci.qty,0);
+}
+function updateCartBadge(){
+  const total = cartItems.reduce((s,ci)=>s+ci.qty,0);
+  document.getElementById('cartBadge').textContent=total;
+}
+
+// ─── INTERACTIONS ───────────────────────────────────
+function changeQty(d){ pdpQty=Math.max(1,pdpQty+d); document.getElementById('pdp-qty').textContent=pdpQty; }
+function addToCart(){
+  if(!currentPdpProduct) return;
+  const existing = cartItems.find(ci=>ci.product.id===currentPdpProduct.id);
+  if(existing) existing.qty+=pdpQty; else cartItems.push({product:currentPdpProduct,qty:pdpQty,size:'0–3m'});
+  updateCartBadge();
+  showToast('Added to bag!');
+}
+function quickAdd(id){
+  const p=PRODUCTS[id];
+  const existing=cartItems.find(ci=>ci.product.id===id);
+  if(existing) existing.qty++; else cartItems.push({product:p,qty:1,size:'0–3m'});
+  updateCartBadge();
+  showToast(`${p.name} added to bag!`);
+}
+function selectSize(el){ document.querySelectorAll('.size-pill').forEach(p=>p.classList.remove('active')); el.classList.add('active'); }
+function selectColor(el){ document.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active')); el.classList.add('active'); }
+function toggleFilter(el){ el.classList.toggle('active'); }
+function toggleSwatch(el){ el.classList.toggle('active'); }
+function toggleWishlist(btn){
+  btn.classList.toggle('active');
+  const icon = btn.querySelector('i');
+  if(btn.classList.contains('active')){
+    icon.style.fill=icon.style.color='#E8BFB3';
+    showToast('Added to Wishlist ♡');
+  } else {
+    icon.style.fill='none'; icon.style.color='';
+  }
+}
+
+// ─── TOAST ───────────────────────────────────────────
+let toastTimeout;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ─── INIT ───────────────────────────────────────────
+document.addEventListener('DOMContentLoaded',()=>{
+  renderHome();
+  updateCartBadge();
+  lucide.createIcons();
+});
+</script>
+</body>
+</html>

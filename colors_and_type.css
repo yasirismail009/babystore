@@ -1,0 +1,195 @@
+/* ============================================================
+   MINIBEE DESIGN SYSTEM — Colors & Typography
+   Scandinavian minimalism × luxury kids retail
+   Fonts: Sora (display) + Inter (body) via Google Fonts
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ─── Base Palette ─────────────────────────────────────────── */
+:root {
+  /* Neutrals */
+  --color-cream:        #FAF7F2;
+  --color-parchment:    #F3EDE3;
+  --color-sand:         #E8DDD0;
+  --color-warm-gray:    #C4B8A8;
+  --color-taupe:        #8B7D6B;
+  --color-charcoal:     #2C2420;
+
+  /* Pastels */
+  --color-blush:        #F2D9D0;
+  --color-blush-deep:   #E8BFB3;
+  --color-sage:         #C8D8C0;
+  --color-sage-deep:    #A8C0A0;
+  --color-sky:          #C8D8E8;
+  --color-sky-deep:     #A8C0D8;
+  --color-lavender:     #D8D0E8;
+  --color-butter:       #F0E8C8;
+
+  /* Brand accents */
+  --color-honey:        #D4A853;
+  --color-honey-light:  #E8C87A;
+  --color-honey-dark:   #B8883A;
+
+  /* Semantic */
+  --fg1:               var(--color-charcoal);
+  --fg2:               var(--color-taupe);
+  --fg3:               var(--color-warm-gray);
+  --bg:                var(--color-cream);
+  --bg-alt:            var(--color-parchment);
+  --bg-card:           #FFFFFF;
+  --border:            var(--color-sand);
+  --accent:            var(--color-honey);
+  --accent-light:      var(--color-honey-light);
+  --accent-dark:       var(--color-honey-dark);
+
+  /* ─── Typography ─────────────────────────────────────────── */
+  --font-display:      'Sora', sans-serif;
+  --font-body:         'Inter', sans-serif;
+  --font-mono:         'Courier New', monospace;
+
+  /* Scale */
+  --text-xs:    0.75rem;   /* 12px */
+  --text-sm:    0.875rem;  /* 14px */
+  --text-base:  1rem;      /* 16px */
+  --text-lg:    1.125rem;  /* 18px */
+  --text-xl:    1.25rem;   /* 20px */
+  --text-2xl:   1.5rem;    /* 24px */
+  --text-3xl:   1.875rem;  /* 30px */
+  --text-4xl:   2.25rem;   /* 36px */
+  --text-5xl:   3rem;      /* 48px */
+  --text-6xl:   3.75rem;   /* 60px */
+  --text-7xl:   4.5rem;    /* 72px */
+  --text-8xl:   6rem;      /* 96px */
+
+  /* Leading */
+  --leading-tight:  1.2;
+  --leading-snug:   1.35;
+  --leading-normal: 1.5;
+  --leading-loose:  1.75;
+
+  /* Tracking */
+  --tracking-tight:  -0.02em;
+  --tracking-normal:  0em;
+  --tracking-wide:    0.05em;
+  --tracking-wider:   0.1em;
+  --tracking-widest:  0.15em;
+
+  /* Weights */
+  --weight-light:   300;
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semibold:600;
+  --weight-bold:    700;
+  --weight-extrabold:800;
+
+  /* ─── Semantic Type Roles ─────────────────────────────────── */
+  /* h1: hero — Sora 800 tight */
+  /* h2: section — Sora 700 */
+  /* h3: card title — Sora 600 */
+  /* h4: label — Sora 500 wide */
+  /* p: body — Inter 400 normal */
+  /* caption: Inter 400 small */
+  /* overline: Inter 500 widest uppercase */
+
+  /* ─── Spacing ─────────────────────────────────────────────── */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+  --space-32: 128px;
+
+  /* ─── Radii ───────────────────────────────────────────────── */
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   22px;
+  --radius-xl:   32px;
+  --radius-2xl:  48px;
+  --radius-pill: 9999px;
+
+  /* ─── Shadows ─────────────────────────────────────────────── */
+  --shadow-xs:  0 1px 3px rgba(44,36,32,0.06);
+  --shadow-sm:  0 2px 8px rgba(44,36,32,0.08);
+  --shadow-md:  0 4px 20px rgba(44,36,32,0.10);
+  --shadow-lg:  0 8px 40px rgba(44,36,32,0.12);
+  --shadow-xl:  0 16px 64px rgba(44,36,32,0.14);
+  --shadow-honey: 0 4px 20px rgba(212,168,83,0.25);
+
+  /* ─── Motion ──────────────────────────────────────────────── */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:    cubic-bezier(0.4, 0, 1, 1);
+  --ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast:   150ms;
+  --duration-base:   250ms;
+  --duration-slow:   400ms;
+  --duration-slower: 600ms;
+}
+
+/* ─── Semantic HTML resets ────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--fg1);
+  background: var(--bg);
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-6xl);
+  font-weight: var(--weight-extrabold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg1);
+}
+h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg1);
+}
+h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--fg1);
+}
+h4 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  color: var(--fg1);
+}
+p {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-loose);
+  color: var(--fg2);
+}
+.caption {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--fg3);
+}
+.overline {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--fg3);
+}
