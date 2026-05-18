@@ -1,0 +1,145 @@
+<section class="lifestyle-band" style="background:{{ section.settings.background_color }}">
+  <div class="lifestyle-band__inner container">
+
+    <div class="lifestyle-band__grid">
+
+      <div class="lifestyle-band__copy">
+        {%- if section.settings.overline != blank -%}
+          <p class="overline lifestyle-band__overline">{{ section.settings.overline }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="lifestyle-band__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.body != blank -%}
+          <div class="lifestyle-band__body rte">{{ section.settings.body }}</div>
+        {%- endif -%}
+        <div class="lifestyle-band__ctas">
+          {%- if section.settings.cta_label != blank -%}
+            <a href="{{ section.settings.cta_url }}" class="btn-primary">{{ section.settings.cta_label }}</a>
+          {%- endif -%}
+          {%- if section.settings.cta_secondary_label != blank -%}
+            <a href="{{ section.settings.cta_secondary_url }}" class="btn-secondary btn-secondary--ghost">{{ section.settings.cta_secondary_label }}</a>
+          {%- endif -%}
+        </div>
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="lifestyle-band__stats">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'stat' -%}
+                <div class="lifestyle-band__stat" {{ block.shopify_attributes }}>
+                  <p class="lifestyle-band__stat-value">{{ block.settings.value }}</p>
+                  <p class="lifestyle-band__stat-label">{{ block.settings.label }}</p>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="lifestyle-band__images">
+        {%- assign image_count = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'image' -%}
+            {%- assign image_count = image_count | plus: 1 -%}
+            <div class="lifestyle-band__img-card lifestyle-band__img-card--{{ image_count }}" style="background:{{ block.settings.background_color }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'lifestyle-band__img', alt: block.settings.image.alt | escape }}
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg lifestyle-band__img-placeholder' }}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lifestyle band",
+  "tag": "div",
+  "class": "section-lifestyle-band",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#2C2420"
+    },
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline",
+      "default": "Crafted with intention"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Soft on skin.<br>Kind to the planet.<br>Beautiful always.<\/p>"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body text",
+      "default": "<p>Every piece is crafted from GOTS-certified organic cotton and responsibly sourced materials.<\/p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Primary CTA label",
+      "default": "Shop Clothing"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Primary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Secondary CTA label",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_url",
+      "label": "Secondary CTA link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Statistic",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "98%" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Customer satisfaction" }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "color", "id": "background_color", "label": "Placeholder background", "default": "#F2D9D0" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lifestyle band",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "98%", "label": "Customer satisfaction" } },
+        { "type": "stat", "settings": { "value": "12k+", "label": "Happy families" } },
+        { "type": "stat", "settings": { "value": "100%", "label": "Organic materials" } },
+        { "type": "stat", "settings": { "value": "0", "label": "Harmful chemicals" } },
+        { "type": "image", "settings": { "background_color": "#F2D9D0" } },
+        { "type": "image", "settings": { "background_color": "#C8D8E8" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

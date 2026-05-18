@@ -1,0 +1,144 @@
+{%- liquid
+  assign sort_by = collection.default_sort_by
+  if collection.sort_by != ''
+    assign sort_by = collection.sort_by
+  endif
+  assign products_per_page = section.settings.products_per_page | default: 16
+-%}
+
+<div class="collection-page">
+
+  <!-- Collection hero -->
+  <div class="collection-hero section-pad-sm" style="background:{{ section.settings.bg_color }}">
+    <div class="container">
+      {%- render 'breadcrumb' -%}
+      <h1 class="collection-hero__title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="collection-hero__desc rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="container collection-body">
+    <div class="collection-layout">
+
+      <!-- Filters sidebar -->
+      <aside class="filters-sidebar" id="filters-sidebar" aria-label="{{ 'sections.collection.filters' | t }}">
+        <div class="filters-sidebar__header">
+          <h2 class="filters-sidebar__title">{{ 'sections.collection.filter_by' | t }}</h2>
+          <button class="filters-sidebar__close" id="filters-close" aria-label="{{ 'accessibility.close' | t }}">{%- render 'icon-close' -%}</button>
+        </div>
+
+        {%- for filter in collection.filters -%}
+          <div class="filter-group">
+            <button class="filter-group__toggle" aria-expanded="true" aria-controls="filter-{{ filter.param_name }}">
+              {{ filter.label }}
+              {%- render 'icon-chevron-down' -%}
+            </button>
+            <div class="filter-group__body" id="filter-{{ filter.param_name }}">
+              {%- case filter.type -%}
+                {%- when 'list' -%}
+                  <ul class="filter-pills">
+                    {%- for filter_value in filter.values -%}
+                      <li>
+                        <label class="filter-pill{% if filter_value.active %} filter-pill--active{% endif %}{% if filter_value.count == 0 %} filter-pill--disabled{% endif %}">
+                          <input
+                            type="checkbox"
+                            name="{{ filter_value.param_name }}"
+                            value="{{ filter_value.value }}"
+                            {% if filter_value.active %}checked{% endif %}
+                            {% if filter_value.count == 0 %}disabled{% endif %}
+                            class="filter-pill__input"
+                          >
+                          {{ filter_value.label }}
+                          <span class="filter-pill__count">({{ filter_value.count }})</span>
+                        </label>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- when 'price_range' -%}
+                  <div class="price-range">
+                    <div class="price-range__inputs">
+                      <input type="number" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | divided_by: 100.0 }}" min="0" max="{{ filter.range_max | divided_by: 100.0 }}" placeholder="{{ 'sections.collection.min' | t }}" class="price-range__input">
+                      <span class="price-range__sep">–</span>
+                      <input type="number" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | divided_by: 100.0 }}" min="0" max="{{ filter.range_max | divided_by: 100.0 }}" placeholder="{{ 'sections.collection.max' | t }}" class="price-range__input">
+                    </div>
+                  </div>
+              {%- endcase -%}
+            </div>
+          </div>
+        {%- endfor -%}
+
+        <button class="btn-secondary filter-apply" id="filter-apply">{{ 'sections.collection.apply' | t }}</button>
+        {%- if collection.filters.size > 0 -%}
+          <a href="{{ collection.url }}" class="filter-clear">{{ 'sections.collection.clear_all' | t }}</a>
+        {%- endif -%}
+      </aside>
+
+      <!-- Products -->
+      <div class="collection-main">
+        <div class="collection-toolbar">
+          <button class="btn-secondary filters-toggle" id="filters-toggle" aria-controls="filters-sidebar" aria-expanded="false">
+            {%- render 'icon-sliders' -%}
+            {{ 'sections.collection.filter_by' | t }}
+            {%- if collection.filters.size > 0 -%}
+              <span class="filters-toggle__count">({{ collection.filters | map: 'active_values' | join: '' | size }})</span>
+            {%- endif -%}
+          </button>
+          <p class="collection-count">{{ 'sections.collection.product_count' | t: count: collection.products_count }}</p>
+          <div class="collection-sort">
+            <label class="sr-only" for="sort-select">{{ 'sections.collection.sort_by' | t }}</label>
+            <select id="sort-select" name="sort_by" class="sort-select" data-sort>
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+              {%- endfor -%}
+            </select>
+          </div>
+        </div>
+
+        {%- paginate collection.products by products_per_page -%}
+          {%- if collection.products.size > 0 -%}
+            <ul class="product-grid" role="list">
+              {%- for product in collection.products -%}
+                <li>{%- render 'product-card', product: product -%}</li>
+              {%- endfor -%}
+            </ul>
+            {%- if paginate.pages > 1 -%}
+              {%- render 'pagination', paginate: paginate -%}
+            {%- endif -%}
+          {%- else -%}
+            <div class="collection-empty">
+              <p>{{ 'sections.collection.no_results' | t }}</p>
+              <a href="{{ routes.all_products_collection_url }}" class="btn-primary">{{ 'sections.collection.continue_shopping' | t }}</a>
+            </div>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Header background",
+      "default": "#F3EDE3"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "default": 16
+    }
+  ]
+}
+{% endschema %}

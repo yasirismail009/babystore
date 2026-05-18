@@ -1,0 +1,117 @@
+{
+  "general": {
+    "search": {
+      "search": "Search",
+      "placeholder": "Search products…"
+    },
+    "breadcrumbs": {
+      "home": "Home"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "menu": "Menu",
+    "nav": "Main navigation",
+    "mobile_nav": "Mobile navigation",
+    "breadcrumbs": "Breadcrumb",
+    "pagination": "Pagination",
+    "next_page": "Next page",
+    "previous_page": "Previous page"
+  },
+  "newsletter": {
+    "label": "Email address",
+    "button_label": "Subscribe",
+    "success": "Thanks for subscribing! Check your email for your 10% discount.",
+    "error": "Please enter a valid email address."
+  },
+  "customer": {
+    "account": {
+      "title": "Account"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Bag",
+      "sold_out": "Sold Out",
+      "on_sale": "Sale",
+      "new": "New",
+      "reviews": "reviews",
+      "size_guide": "Size guide",
+      "quantity": "Quantity",
+      "decrease_quantity": "Decrease quantity",
+      "increase_quantity": "Increase quantity",
+      "add_to_wishlist": "Add to Wishlist",
+      "delivery_note": "Free delivery on orders over $60. Estimated 3–5 business days. Express available at checkout.",
+      "trust_organic": "GOTS-certified organic cotton",
+      "trust_certified": "OEKO-TEX Standard 100 certified",
+      "trust_returns": "30-day hassle-free returns",
+      "you_may_also_like": "You may also like",
+      "media": {
+        "gallery_viewer": "Product gallery",
+        "load_image": "Load image {{ index }} in gallery view"
+      }
+    }
+  },
+  "sections": {
+    "header": {
+      "title": "Header"
+    },
+    "cart": {
+      "title": "Your Bag",
+      "items": "items",
+      "subtotal": "Subtotal",
+      "summary": "Order Summary",
+      "shipping": "Shipping",
+      "free": "Free",
+      "calculated_at_checkout": "Calculated at checkout",
+      "total": "Total",
+      "checkout": "Checkout Securely",
+      "view_cart": "View full bag",
+      "shipping_note": "Shipping & taxes calculated at checkout",
+      "continue_shopping": "Continue Shopping",
+      "secure_checkout": "Secure checkout · SSL encrypted",
+      "discount_code": "Promo code",
+      "apply": "Apply",
+      "note": "Order note",
+      "note_placeholder": "Special requests, gift messages…",
+      "empty": "Your bag is empty",
+      "empty_sub": "Add something lovely to get started.",
+      "remove": "Remove",
+      "item_quantity": "Item quantity",
+      "decrease_quantity": "Decrease",
+      "increase_quantity": "Increase",
+      "cart_error": "There was an error adding this item to your cart. Please try again.",
+      "cart_quantity_error_html": "You can only add [quantity] of this item to your cart.",
+      "payment": "Accepted payment methods"
+    },
+    "featured_collection": {
+      "view_all": "View All"
+    },
+    "category_grid": {
+      "view_all": "View All"
+    },
+    "collection": {
+      "filter_by": "Filter",
+      "sort_by": "Sort by",
+      "apply": "Apply filters",
+      "clear_all": "Clear all",
+      "no_results": "No products found matching your filters.",
+      "continue_shopping": "Continue Shopping",
+      "product_count": "{{ count }} products",
+      "min": "Min",
+      "max": "Max",
+      "filters": "Filters"
+    },
+    "footer": {
+      "payment": "Payment methods"
+    }
+  },
+  "onboarding": {
+    "product_title": "Example product title"
+  }
+}

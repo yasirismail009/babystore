@@ -1,0 +1,20 @@
+{
+  "current": {
+    "color_background": "#FAF7F2",
+    "color_background_alt": "#F3EDE3",
+    "color_text": "#2C2420",
+    "color_text_secondary": "#8B7D6B",
+    "color_accent": "#D4A853",
+    "color_button_bg": "#2C2420",
+    "color_button_text": "#FFFFFF",
+    "color_border": "#E8DDD0",
+    "font_size_base": 16,
+    "cart_type": "drawer",
+    "cart_show_free_shipping": true,
+    "cart_free_shipping_threshold": 60,
+    "card_show_vendor": false,
+    "card_show_quick_add": true,
+    "card_show_wishlist": true,
+    "card_image_ratio": "square"
+  }
+}

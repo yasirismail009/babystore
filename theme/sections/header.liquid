@@ -1,0 +1,124 @@
+<header class="site-header" role="banner">
+  <div class="site-header__inner container">
+
+    <!-- Logo -->
+    <a href="{{ routes.root_url }}" class="site-header__logo" aria-label="{{ shop.name }}">
+      {%- if section.settings.logo != blank -%}
+        {%- assign logo_alt = section.settings.logo.alt | default: shop.name | escape -%}
+        {{ section.settings.logo | image_url: width: 200 | image_tag: alt: logo_alt, loading: 'eager', class: 'site-header__logo-img' }}
+      {%- else -%}
+        <div class="site-header__logo-mark" aria-hidden="true">mb</div>
+        <div class="site-header__logo-text">
+          <span class="site-header__logo-name">{{ section.settings.logo_text | default: shop.name }}</span>
+          <span class="site-header__logo-tagline">{{ section.settings.logo_tagline | default: 'Baby Boutique' }}</span>
+        </div>
+      {%- endif -%}
+    </a>
+
+    <!-- Nav -->
+    <nav class="site-nav" role="navigation" aria-label="{{ 'accessibility.nav' | t }}">
+      <ul class="site-nav__list">
+        {%- for link in linklists[section.settings.menu].links -%}
+          <li class="site-nav__item{% if link.links != blank %} site-nav__item--has-dropdown{% endif %}">
+            <a href="{{ link.url }}" class="site-nav__link{% if link.active %} site-nav__link--active{% endif %}">
+              {{ link.title }}
+              {%- if link.links != blank -%}
+                <span class="site-nav__chevron" aria-hidden="true">{% render 'icon-chevron-down' %}</span>
+              {%- endif -%}
+            </a>
+            {%- if link.links != blank -%}
+              <ul class="site-nav__dropdown">
+                {%- for child_link in link.links -%}
+                  <li><a href="{{ child_link.url }}" class="site-nav__dropdown-link">{{ child_link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <!-- Actions -->
+    <div class="site-header__actions">
+      <button class="icon-btn" id="search-toggle" aria-label="{{ 'general.search.search' | t }}" aria-expanded="false">
+        {%- render 'icon-search' -%}
+      </button>
+      <a href="{{ routes.account_url }}" class="icon-btn" aria-label="{{ 'customer.account.title' | t }}">
+        {%- render 'icon-user' -%}
+      </a>
+      <button class="icon-btn cart-toggle" aria-label="{{ 'sections.cart.title' | t }}" aria-expanded="false" aria-controls="cart-drawer">
+        {%- render 'icon-bag' -%}
+        <span class="cart-badge{% if cart.item_count == 0 %} hidden{% endif %}" id="cart-count">{{ cart.item_count }}</span>
+      </button>
+      <!-- Mobile hamburger -->
+      <button class="icon-btn site-header__hamburger" id="mobile-menu-toggle" aria-label="{{ 'accessibility.menu' | t }}" aria-expanded="false" aria-controls="mobile-nav">
+        {%- render 'icon-menu' -%}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Search bar (hidden by default) -->
+  <div class="site-header__search" id="search-bar" hidden>
+    <div class="container">
+      <form action="{{ routes.search_url }}" method="get" role="search">
+        <input type="hidden" name="type" value="product">
+        <div class="search-input-wrap">
+          <span class="search-input-icon">{%- render 'icon-search' -%}</span>
+          <input class="search-input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" aria-label="{{ 'general.search.search' | t }}" autocomplete="off">
+          <button type="button" class="search-close" id="search-close" aria-label="{{ 'accessibility.close' | t }}">{%- render 'icon-close' -%}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile nav -->
+  <nav class="mobile-nav" id="mobile-nav" aria-hidden="true" aria-label="{{ 'accessibility.mobile_nav' | t }}">
+    <ul class="mobile-nav__list">
+      {%- for link in linklists[section.settings.menu].links -%}
+        <li class="mobile-nav__item">
+          <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
+          {%- if link.links != blank -%}
+            <ul class="mobile-nav__sub">
+              {%- for child_link in link.links -%}
+                <li><a href="{{ child_link.url }}" class="mobile-nav__sub-link">{{ child_link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text (if no image)",
+      "default": "minibee"
+    },
+    {
+      "type": "text",
+      "id": "logo_tagline",
+      "label": "Logo tagline",
+      "default": "Baby Boutique"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

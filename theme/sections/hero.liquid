@@ -1,0 +1,217 @@
+<section class="hero{% if section.settings.full_height %} hero--full{% endif %}" style="--hero-bg-start:{{ section.settings.bg_color_start }};--hero-bg-end:{{ section.settings.bg_color_end }};">
+  <div class="hero__bg-circle hero__bg-circle--1" aria-hidden="true"></div>
+  <div class="hero__bg-circle hero__bg-circle--2" aria-hidden="true"></div>
+
+  <div class="hero__inner container">
+
+    <div class="hero__copy">
+      {%- if section.settings.overline != blank -%}
+        <p class="overline hero__overline">{{ section.settings.overline }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h1 class="hero__heading">{{ section.settings.heading }}</h1>
+      {%- endif -%}
+
+      {%- if section.settings.subheading != blank -%}
+        <p class="hero__subheading">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+
+      <div class="hero__ctas">
+        {%- if section.settings.cta_primary_label != blank -%}
+          <a href="{{ section.settings.cta_primary_url }}" class="btn-primary">
+            {{ section.settings.cta_primary_label }}
+            {%- render 'icon-arrow-right' -%}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.cta_secondary_label != blank -%}
+          <a href="{{ section.settings.cta_secondary_url }}" class="btn-secondary">
+            {{ section.settings.cta_secondary_label }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="hero__trust">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'trust_badge' -%}
+            <div class="trust-pill" {{ block.shopify_attributes }}>
+              {%- render 'icon-leaf' -%}
+              {{ block.settings.label }}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      {%- if section.settings.featured_product != blank -%}
+        {%- assign hero_product = all_products[section.settings.featured_product] -%}
+        {%- if hero_product != empty -%}
+          <a href="{{ hero_product.url }}" class="hero__product-card">
+            {%- if hero_product.featured_image != blank -%}
+              {{ hero_product.featured_image | image_url: width: 720 | image_tag: loading: 'eager', class: 'hero__product-img', alt: hero_product.featured_image.alt | escape }}
+            {%- else -%}
+              <div class="hero__product-img-placeholder">{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+            {%- endif -%}
+            <div class="hero__product-badge">
+              <div>
+                <p class="hero__product-name">{{ hero_product.title }}</p>
+                <p class="hero__product-age">{{ hero_product.metafields.custom.age_range }}</p>
+              </div>
+              <p class="hero__product-price">{{ hero_product.price | money }}</p>
+            </div>
+          </a>
+        {%- endif -%}
+      {%- elsif section.settings.hero_image != blank -%}
+        <div class="hero__product-card">
+          {{ section.settings.hero_image | image_url: width: 720 | image_tag: loading: 'eager', class: 'hero__product-img', alt: section.settings.hero_image.alt | escape }}
+        </div>
+      {%- else -%}
+        <div class="hero__product-card hero__product-card--placeholder">
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        </div>
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'float_badge' -%}
+          <div class="hero__float-card hero__float-card--{{ block.settings.position }}" {{ block.shopify_attributes }}>
+            <p class="hero__float-title">{{ block.settings.title }}</p>
+            <p class="hero__float-sub">{{ block.settings.subtitle }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "div",
+  "class": "section-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline text",
+      "default": "Spring \/ Summer Collection"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Dressed for every <em>little<\/em> adventure<\/p>"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Premium organic baby clothing & educational toys crafted with love. Soft on skin, gentle on the planet."
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Primary CTA label",
+      "default": "Shop Collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_url",
+      "label": "Primary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Secondary CTA label",
+      "default": "Explore Toys"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_url",
+      "label": "Secondary CTA link"
+    },
+    {
+      "type": "product",
+      "id": "featured_product",
+      "label": "Featured product (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image (if no product)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_start",
+      "label": "Background gradient start",
+      "default": "#FAF7F2"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_end",
+      "label": "Background gradient end",
+      "default": "#F2D9D0"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_height",
+      "label": "Full viewport height",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust_badge",
+      "name": "Trust badge",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "100% Organic"
+        }
+      ]
+    },
+    {
+      "type": "float_badge",
+      "name": "Floating badge",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "★ 4.9"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "2,400+ Reviews"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Position",
+          "options": [
+            { "value": "top-right", "label": "Top right" },
+            { "value": "bottom-left", "label": "Bottom left" }
+          ],
+          "default": "top-right"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [
+        { "type": "trust_badge", "settings": { "label": "100% Organic" } },
+        { "type": "trust_badge", "settings": { "label": "OEKO-TEX Certified" } },
+        { "type": "trust_badge", "settings": { "label": "Free Shipping $60+" } },
+        { "type": "float_badge", "settings": { "title": "★ 4.9", "subtitle": "2,400+ Reviews", "position": "top-right" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,223 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'product-form-' | append: product.id
+-%}
+
+<div class="product-page" itemscope itemtype="http://schema.org/Product">
+  <meta itemprop="name" content="{{ product.title | escape }}">
+  <meta itemprop="url" content="{{ shop.url }}{{ product.url }}">
+  {%- if product.featured_image -%}
+    <meta itemprop="image" content="{{ product.featured_image | image_url: width: 1200 }}">
+  {%- endif -%}
+
+  <div class="container product-page__inner">
+
+    {%- render 'breadcrumb', product: product -%}
+
+    <div class="product-grid">
+
+      <!-- Gallery -->
+      <div class="product-gallery" id="product-gallery">
+        <div class="product-gallery__main" id="gallery-main" aria-live="polite">
+          {%- assign featured_media = current_variant.featured_media | default: product.featured_media -%}
+          {%- if featured_media -%}
+            {{ featured_media | image_url: width: 1200 | image_tag: loading: 'eager', class: 'product-gallery__main-img', id: 'gallery-main-img', alt: featured_media.alt | escape, itemprop: 'image' }}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg product-gallery__main-img' }}
+          {%- endif -%}
+        </div>
+        {%- if product.images.size > 1 -%}
+          <div class="product-gallery__thumbs" role="list" aria-label="{{ 'products.product.media.gallery_viewer' | t }}">
+            {%- for image in product.images limit: 5 -%}
+              <button
+                class="product-gallery__thumb{% if image == featured_media %} product-gallery__thumb--active{% endif %}"
+                data-src="{{ image | image_url: width: 1200 }}"
+                data-thumb="{{ image | image_url: width: 120 }}"
+                aria-label="{{ 'products.product.media.load_image' | t: index: forloop.index }}"
+                role="listitem"
+              >
+                {{ image | image_url: width: 120 | image_tag: loading: 'lazy', alt: image.alt | escape }}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Info -->
+      <div class="product-info" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+        <meta itemprop="priceCurrency" content="{{ cart.currency.iso_code }}">
+        <meta itemprop="price" content="{{ current_variant.price | divided_by: 100.00 }}">
+        <meta itemprop="availability" content="http://schema.org/{% if current_variant.available %}InStock{% else %}OutOfStock{% endif %}">
+
+        {%- if product.vendor != blank -%}
+          <p class="product-info__vendor overline">{{ product.vendor }}</p>
+        {%- endif -%}
+
+        <h1 class="product-info__title" itemprop="name">{{ product.title }}</h1>
+
+        <!-- Rating (decorative — wire to reviews app) -->
+        <div class="product-info__rating">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span class="product-info__review-count">{{ product.metafields.reviews.rating_count | default: '0' }} {{ 'products.product.reviews' | t }}</span>
+        </div>
+
+        <!-- Price -->
+        <div class="product-info__price-row">
+          <div class="product-info__price" id="product-price">
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+              <span class="product-info__price-sale">{{ current_variant.price | money }}</span>
+              <span class="product-info__price-orig">{{ current_variant.compare_at_price | money }}</span>
+              <span class="badge-sale">{{ 'products.product.on_sale' | t }}</span>
+            {%- else -%}
+              {{ current_variant.price | money }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- if product.description != blank -%}
+          <div class="product-info__desc rte" itemprop="description">{{ product.description }}</div>
+        {%- endif -%}
+
+        {%- form 'product', product, id: product_form_id, class: 'product-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <fieldset class="product-form__fieldset">
+                <legend class="product-form__legend">
+                  {{ option.name }}
+                  {%- if option.name == 'Size' -%}
+                    <a href="/pages/size-guide" class="product-form__size-guide" target="_blank">{{ 'products.product.size_guide' | t }}</a>
+                  {%- endif -%}
+                </legend>
+                <div class="product-form__options
+                  {%- if option.name == 'Color' %} product-form__options--colors{%- else %} product-form__options--pills{%- endif %}">
+                  {%- for value in option.values -%}
+                    <label class="product-form__option-label">
+                      <input
+                        type="radio"
+                        name="{{ option.name }}"
+                        value="{{ value | escape }}"
+                        form="{{ product_form_id }}"
+                        class="product-form__option-input sr-only"
+                        {% if option.selected_value == value %}checked{% endif %}
+                      >
+                      <span class="product-form__option-value
+                        {%- if option.name == 'Color' %} color-swatch" style="background:{{ value | downcase | replace: ' ', '-' }}" title="{{ value }}{%- else %} size-pill"{% endif %}>
+                        {%- unless option.name == 'Color' -%}{{ value }}{%- endunless -%}
+                      </span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <!-- Quantity -->
+          <div class="product-form__qty-row">
+            <label class="product-form__legend">{{ 'products.product.quantity' | t }}</label>
+            <div class="qty-ctrl" id="qty-ctrl">
+              <button type="button" class="qty-btn" id="qty-dec" aria-label="{{ 'products.product.decrease_quantity' | t }}">−</button>
+              <input type="number" class="qty-val" id="qty-input" name="quantity" value="1" min="1" max="{{ current_variant.inventory_quantity }}" aria-label="{{ 'products.product.quantity' | t }}">
+              <button type="button" class="qty-btn" id="qty-inc" aria-label="{{ 'products.product.increase_quantity' | t }}">+</button>
+            </div>
+          </div>
+
+          <!-- Add to cart -->
+          <div class="product-form__ctas">
+            <button
+              type="submit"
+              name="add"
+              class="btn-primary btn-full product-form__add{% unless current_variant.available %} btn-disabled{% endunless %}"
+              {% unless current_variant.available %}disabled{% endunless %}
+              id="add-to-cart"
+            >
+              {%- if current_variant.available -%}
+                {{ 'products.product.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+            <button type="button" class="btn-wishlist" id="wishlist-btn" aria-label="{{ 'products.product.add_to_wishlist' | t }}">
+              {%- render 'icon-heart' -%}
+            </button>
+          </div>
+
+        {%- endform -%}
+
+        <!-- Delivery info -->
+        <div class="product-info__delivery">
+          {%- render 'icon-truck' -%}
+          <p>{{ 'products.product.delivery_note' | t }}</p>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="product-info__trust">
+          <div class="trust-row">
+            {%- render 'icon-leaf' -%}
+            <span>{{ 'products.product.trust_organic' | t }}</span>
+          </div>
+          <div class="trust-row">
+            {%- render 'icon-shield' -%}
+            <span>{{ 'products.product.trust_certified' | t }}</span>
+          </div>
+          <div class="trust-row">
+            {%- render 'icon-refresh' -%}
+            <span>{{ 'products.product.trust_returns' | t }}</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Related products -->
+    {%- if section.settings.show_related -%}
+      {%- assign related_products = product.collections.first.products | where: 'id', '!=', product.id -%}
+      {%- if related_products.size > 0 -%}
+        <div class="related-products section-pad">
+          <h2 class="section-title">{{ 'products.product.you_may_also_like' | t }}</h2>
+          <ul class="product-grid" role="list">
+            {%- for related_product in related_products limit: 4 -%}
+              <li>{%- render 'product-card', product: related_product -%}</li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "url": {{ shop.url | append: product.url | json }},
+  {%- if product.featured_image -%}
+  "image": {{ product.featured_image | image_url: width: 1200 | json }},
+  {%- endif -%}
+  "description": {{ product.description | strip_html | json }},
+  "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "price": {{ product.price | divided_by: 100.00 }},
+    "availability": "http://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"
+  }
+}
+</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_related",
+      "label": "Show related products",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

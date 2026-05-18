@@ -1,0 +1,91 @@
+<section class="value-props section-pad" style="background:{{ section.settings.background_color }}">
+  <div class="container">
+    <ul class="value-props__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'item' -%}
+          <li class="value-item" {{ block.shopify_attributes }}>
+            <div class="value-item__icon" style="background:{{ block.settings.icon_bg }}">
+              {%- case block.settings.icon -%}
+                {%- when 'leaf' -%}{%- render 'icon-leaf' -%}
+                {%- when 'truck' -%}{%- render 'icon-truck' -%}
+                {%- when 'refresh' -%}{%- render 'icon-refresh' -%}
+                {%- when 'shield' -%}{%- render 'icon-shield' -%}
+                {%- when 'heart' -%}{%- render 'icon-heart' -%}
+                {%- when 'star' -%}{%- render 'icon-star' -%}
+              {%- endcase -%}
+            </div>
+            <h3 class="value-item__title">{{ block.settings.title }}</h3>
+            <p class="value-item__desc">{{ block.settings.description }}</p>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Value propositions",
+  "tag": "div",
+  "class": "section-value-props",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#F3EDE3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Value item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "refresh", "label": "Returns" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "star", "label": "Star" }
+          ],
+          "default": "leaf"
+        },
+        {
+          "type": "color",
+          "id": "icon_bg",
+          "label": "Icon background",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "100% Organic"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "GOTS-certified cotton and natural dyes. Nothing harsh, ever."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Value propositions",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "leaf", "title": "100% Organic", "description": "GOTS-certified cotton and natural dyes. Nothing harsh, ever." } },
+        { "type": "item", "settings": { "icon": "truck", "title": "Free Shipping", "description": "Complimentary delivery on all orders over $60. Worldwide." } },
+        { "type": "item", "settings": { "icon": "refresh", "title": "Easy Returns", "description": "30-day hassle-free returns. Your trust is our priority." } },
+        { "type": "item", "settings": { "icon": "shield", "title": "Safety First", "description": "OEKO-TEX Standard 100. Tested for safety, certified for you." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,38 @@
+{%- if cart.item_count > 0 -%}
+  <ul class="cart-drawer__items" role="list">
+    {%- for item in cart.items -%}
+      <li class="cart-drawer__item" data-key="{{ item.key }}">
+        <a href="{{ item.url }}" class="cart-drawer__item-img-link">
+          {%- if item.image -%}
+            {{ item.image | image_url: width: 160 | image_tag: class: 'cart-drawer__item-img', loading: 'lazy', alt: item.image.alt | escape }}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg cart-drawer__item-img' }}
+          {%- endif -%}
+        </a>
+        <div class="cart-drawer__item-details">
+          <a href="{{ item.url }}" class="cart-drawer__item-name">{{ item.product.title }}</a>
+          {%- unless item.product.has_only_default_variant -%}
+            <p class="cart-drawer__item-variant">{{ item.variant.title }}</p>
+          {%- endunless -%}
+          <div class="cart-drawer__item-footer">
+            <div class="qty-ctrl qty-ctrl--sm" data-cart-qty="{{ item.key }}">
+              <button type="button" class="qty-btn" data-decrease aria-label="{{ 'sections.cart.decrease_quantity' | t }}">−</button>
+              <span class="qty-val" data-qty-display>{{ item.quantity }}</span>
+              <button type="button" class="qty-btn" data-increase aria-label="{{ 'sections.cart.increase_quantity' | t }}">+</button>
+            </div>
+            <span class="cart-drawer__item-price">{{ item.final_line_price | money }}</span>
+          </div>
+        </div>
+        <button class="cart-drawer__item-remove" data-remove="{{ item.key }}" aria-label="{{ 'sections.cart.remove' | t: title: item.title }}">
+          {%- render 'icon-close' -%}
+        </button>
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- else -%}
+  <div class="cart-drawer__empty">
+    <div class="cart-drawer__empty-icon">{%- render 'icon-bag' -%}</div>
+    <p class="cart-drawer__empty-title">{{ 'sections.cart.empty' | t }}</p>
+    <p class="cart-drawer__empty-sub">{{ 'sections.cart.empty_sub' | t }}</p>
+  </div>
+{%- endif -%}
